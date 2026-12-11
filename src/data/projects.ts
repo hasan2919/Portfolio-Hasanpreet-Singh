@@ -46,14 +46,14 @@ export const projects: Project[] = [
 
     status: "Completed",
 
-    thumbnail: "/images/projects/pte-dashboard.png",
+    thumbnail: "/images/projects/pte-dashboard.webp",
 
     images: [
-      "/images/projects/pte-dashboard.png",
-      "/images/projects/pte-guided-learning.png",
-      "/images/projects/pte-listening-tests.png",
-      "/images/projects/pte-section-tests.png",
-      "/images/projects/pte-play-hub-games.png",
+      "/images/projects/pte-dashboard.webp",
+      "/images/projects/pte-guided-learning.webp",
+      "/images/projects/pte-listening-tests.webp",
+      "/images/projects/pte-section-tests.webp",
+      "/images/projects/pte-play-hub-games.webp",
     ],
 
     technologies: [
@@ -217,20 +217,20 @@ export const projects: Project[] = [
 
     status: "Completed",
 
-    thumbnail: "/images/projects/ielts-landing.png",
+    thumbnail: "/images/projects/ielts-landing.webp",
 
     // The dashboard copy has the work email masked.
     images: [
-      "/images/projects/ielts-landing.png",
-      "/images/projects/ielts-platform-dashboard.png",
-      "/images/projects/ielts-play-hub.png",
-      "/images/projects/ielts-games.png",
-      "/images/projects/ielts-learning-hub.png",
-      "/images/projects/ielts-modules-path.png",
-      "/images/projects/ielts-resource-library.png",
-      "/images/projects/ielts-comics.png",
-      "/images/projects/ielts-comics-season.png",
-      "/images/projects/ielts-support.png",
+      "/images/projects/ielts-landing.webp",
+      "/images/projects/ielts-platform-dashboard.webp",
+      "/images/projects/ielts-play-hub.webp",
+      "/images/projects/ielts-games.webp",
+      "/images/projects/ielts-learning-hub.webp",
+      "/images/projects/ielts-modules-path.webp",
+      "/images/projects/ielts-resource-library.webp",
+      "/images/projects/ielts-comics.webp",
+      "/images/projects/ielts-comics-season.webp",
+      "/images/projects/ielts-support.webp",
     ],
 
     technologies: [
@@ -395,17 +395,16 @@ export const projects: Project[] = [
 
     status: "In Development",
 
-    thumbnail: "/images/projects/fuelex-crm-overview.png",
+    thumbnail: "/images/projects/fuelex-dashboard.webp",
 
     images: [
-      "/images/projects/fuelex-crm-overview.png",
-      "/images/projects/fuelex-dashboard.png",
-      "/images/projects/fuelex-day-book.png",
-      "/images/projects/fuelex-tank-status.png",
-      "/images/projects/fuelex-reports-dsr.png",
-      "/images/projects/fuelex-inspection-report.png",
-      "/images/projects/fuelex-business-position.png",
-      "/images/projects/fuelex-master-data.png",
+      "/images/projects/fuelex-dashboard.webp",
+      "/images/projects/fuelex-day-book.webp",
+      "/images/projects/fuelex-tank-status.webp",
+      "/images/projects/fuelex-reports-dsr.webp",
+      "/images/projects/fuelex-inspection-report.webp",
+      "/images/projects/fuelex-business-position.webp",
+      "/images/projects/fuelex-master-data.webp",
     ],
 
     // If the dashboard screenshot uses sample figures,
@@ -563,16 +562,16 @@ export const projects: Project[] = [
 
     slug: "fashion-ecommerce-store",
 
-    title: "Fashion E-Commerce Store",
+    title: "Luvé Fashion E-Commerce Store",
 
     subtitle:
-      "An online fashion store with filters, wishlist, cart and payment checkout",
+      "A fashion store for women and men with a virtual outfit builder, style quizzes, wishlist, bag and checkout",
 
     description:
-      "An online fashion store I built on my own, covering the full shopping journey: product discovery with filters, a wishlist, a cart and checkout through a payment gateway.",
+      "Luvé is an online fashion and accessories store I built on my own, with separate women's and men's stores, a searchable catalog with filters, product pages, a wishlist, a bag and checkout, plus a virtual Fit Builder and style quizzes.",
 
     longDescription:
-      "Customers browse the product catalog, narrow it with filters, save items to a wishlist, add them to a cart and pay through a payment-gateway checkout. The goal was a complete, working purchase flow, not only a catalog.",
+      "Customers shop separate women's and men's stores, search the catalog and filter it by category, pick a size and quantity on the product page, and save items to a wishlist or add them to the bag. The Fit Builder is a virtual styling room: shoppers layer tops, bottoms, dresses, shoes, bags and jewelry on a model, switch between five skin tones, save the look and add the whole outfit to the bag. A five-question style quiz suggests a direction, and curated outfits can be added to the bag in one step. The live site runs as a demo store: orders are not delivered and nothing is charged.",
 
     origin: "Personal project",
 
@@ -580,17 +579,27 @@ export const projects: Project[] = [
       "E-Commerce",
     ],
 
-    status: "Completed",
+    status: "Live",
 
-    // Luvé storefront screenshot, published at the
-    // owner's request (Dec 2026).
-    thumbnail: "/images/projects/fashion-store-home.jpg",
+    // Screenshots of the live demo store, published at
+    // the owner's request (Dec 2026).
+    thumbnail: "/images/projects/luve-home.webp",
 
-    images: ["/images/projects/fashion-store-home.jpg"],
+    images: [
+      "/images/projects/luve-home.webp",
+      "/images/projects/luve-fit-builder.webp",
+      "/images/projects/luve-catalog.webp",
+      "/images/projects/luve-product.webp",
+      "/images/projects/luve-outfits.webp",
+      "/images/projects/fashion-store-home.webp",
+    ],
 
-    // Confirm the actual framework, database and
-    // payment provider before adding technologies.
-    technologies: [],
+    liveUrl: "https://luve-lilac.vercel.app/",
+
+    // Read from the live build (React bundle built with
+    // Vite, Razorpay checkout script, served by Vercel).
+    // Owner to confirm; add the database once confirmed.
+    technologies: ["React", "Vite", "Razorpay", "Vercel"],
 
     highlights: [
       {
@@ -607,6 +616,16 @@ export const projects: Project[] = [
         label: "Checkout",
         detail:
           "A checkout flow that hands payment to a payment gateway.",
+      },
+      {
+        label: "Fit Builder",
+        detail:
+          "A virtual styling room: layer tops, bottoms, dresses, shoes, bags and jewelry on a model, switch skin tones, save the look and add the outfit to the bag.",
+      },
+      {
+        label: "Style quizzes",
+        detail:
+          "A five-question vibe quiz (women) and style quiz (men) that point shoppers to a style direction.",
       },
     ],
 
@@ -635,12 +654,16 @@ export const projects: Project[] = [
     },
 
     features: [
-      "Fashion product catalog",
-      "Product filtering",
-      "Wishlist management",
-      "Shopping cart",
-      "Checkout workflow",
-      "Payment-gateway integration",
+      "Separate women's and men's stores",
+      "Catalog with search and category filters",
+      "Product pages with size, quantity, stock and Buy Now",
+      "Wishlist and shopping bag",
+      "Fit Builder: virtual outfit try-on with five skin tones and saved looks",
+      "Five-question vibe and style quizzes",
+      "Curated outfits added to the bag in one step",
+      "\"Ask Aria\" styling assistant",
+      "Order tracking, size guide and FAQ pages",
+      "Checkout workflow with payment-gateway integration",
     ],
 
     achievements: [
@@ -663,31 +686,35 @@ export const projects: Project[] = [
 ========================================= */
 
 export const screenshotSizes: Record<string, [number, number]> = {
-  "/images/projects/pte-platform-dashboard.png": [1877, 728],
-  "/images/projects/pte-dashboard.png": [1907, 887],
-  "/images/projects/pte-guided-learning.png": [1867, 857],
-  "/images/projects/pte-listening-tests.png": [1560, 890],
-  "/images/projects/pte-section-tests.png": [1595, 898],
-  "/images/projects/pte-play-hub-games.png": [1235, 765],
-  "/images/projects/ielts-platform-dashboard.png": [1890, 902],
-  "/images/projects/ielts-landing.png": [1741, 830],
-  "/images/projects/ielts-play-hub.png": [1521, 885],
-  "/images/projects/ielts-games.png": [825, 897],
-  "/images/projects/ielts-learning-hub.png": [782, 443],
-  "/images/projects/ielts-modules-path.png": [805, 800],
-  "/images/projects/ielts-resource-library.png": [788, 812],
-  "/images/projects/ielts-comics.png": [802, 872],
-  "/images/projects/ielts-comics-season.png": [801, 552],
-  "/images/projects/ielts-support.png": [818, 512],
-  "/images/projects/fuelex-crm-overview.png": [1672, 941],
-  "/images/projects/fuelex-tank-status.png": [1868, 820],
-  "/images/projects/fuelex-dashboard.png": [1863, 897],
-  "/images/projects/fuelex-reports-dsr.png": [1892, 897],
-  "/images/projects/fuelex-inspection-report.png": [1850, 887],
-  "/images/projects/fuelex-master-data.png": [1908, 832],
-  "/images/projects/fuelex-business-position.png": [1896, 875],
-  "/images/projects/fuelex-day-book.png": [1862, 857],
-  "/images/projects/fashion-store-home.jpg": [1600, 714],
+  "/images/projects/pte-platform-dashboard.webp": [1877, 728],
+  "/images/projects/pte-dashboard.webp": [1907, 887],
+  "/images/projects/pte-guided-learning.webp": [1867, 857],
+  "/images/projects/pte-listening-tests.webp": [1560, 890],
+  "/images/projects/pte-section-tests.webp": [1595, 898],
+  "/images/projects/pte-play-hub-games.webp": [1235, 765],
+  "/images/projects/ielts-platform-dashboard.webp": [1890, 902],
+  "/images/projects/ielts-landing.webp": [1741, 830],
+  "/images/projects/ielts-play-hub.webp": [1521, 885],
+  "/images/projects/ielts-games.webp": [825, 897],
+  "/images/projects/ielts-learning-hub.webp": [782, 443],
+  "/images/projects/ielts-modules-path.webp": [805, 800],
+  "/images/projects/ielts-resource-library.webp": [788, 812],
+  "/images/projects/ielts-comics.webp": [802, 872],
+  "/images/projects/ielts-comics-season.webp": [801, 552],
+  "/images/projects/ielts-support.webp": [818, 512],
+  "/images/projects/fuelex-tank-status.webp": [1868, 820],
+  "/images/projects/fuelex-dashboard.webp": [1863, 897],
+  "/images/projects/fuelex-reports-dsr.webp": [1892, 897],
+  "/images/projects/fuelex-inspection-report.webp": [1850, 887],
+  "/images/projects/fuelex-master-data.webp": [1908, 832],
+  "/images/projects/fuelex-business-position.webp": [1896, 875],
+  "/images/projects/fuelex-day-book.webp": [1862, 857],
+  "/images/projects/fashion-store-home.webp": [1600, 714],
+  "/images/projects/luve-home.webp": [1800, 1125],
+  "/images/projects/luve-fit-builder.webp": [1800, 1125],
+  "/images/projects/luve-catalog.webp": [1800, 1125],
+  "/images/projects/luve-product.webp": [1800, 1125],
+  "/images/projects/luve-outfits.webp": [1800, 1125],
 };
 
 /* =========================================

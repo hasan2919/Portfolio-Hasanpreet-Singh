@@ -270,7 +270,7 @@ export const detailedPalette: ScenePalette = {
   code3: "#7cf0a8",
   keyboard: "#e9e5dc",
   key: "#d7d2c7",
-  chair: "#e8622c",
+  chair: "#1f7a72",
   chairDark: "#2c2d31",
   metal: "#a4a7ad",
   pot: "#d9895f",

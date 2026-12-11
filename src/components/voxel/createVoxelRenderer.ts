@@ -127,8 +127,8 @@ const lighting: Record<
   VoxelTheme,
   { sky: string; ground: string; hemi: number; sun: number; env: number; exposure: number; shadow: number }
 > = {
-  light: { sky: "#ffffff", ground: "#d9d2ea", hemi: 0.55, sun: 2.0, env: 0.6, exposure: 0.92, shadow: 0.18 },
-  dark: { sky: "#c9b8ff", ground: "#1a1530", hemi: 0.55, sun: 1.5, env: 0.35, exposure: 0.85, shadow: 0.4 },
+  light: { sky: "#ffffff", ground: "#d8d4cb", hemi: 0.55, sun: 2.0, env: 0.6, exposure: 0.92, shadow: 0.18 },
+  dark: { sky: "#b9d6e6", ground: "#121c2e", hemi: 0.55, sun: 1.5, env: 0.35, exposure: 0.85, shadow: 0.4 },
 };
 
 const surfaceSettings: Record<SurfaceKind, { roughness: number; metalness: number }> = {
@@ -238,7 +238,7 @@ function drawTerminal(g: CanvasRenderingContext2D, w: number, h: number, progres
 function drawPosterGeometric(g: CanvasRenderingContext2D, w: number, h: number) {
   g.fillStyle = "#f4f1ea";
   g.fillRect(0, 0, w, h);
-  g.fillStyle = "#7a27f8";
+  g.fillStyle = "#0f766e";
   g.beginPath();
   g.arc(w * 0.42, h * 0.38, w * 0.26, 0, Math.PI * 2);
   g.fill();
@@ -338,9 +338,21 @@ export function createVoxelRenderer(
   const { center, parts } = desk;
 
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Phones and tablets: cap the pixel ratio; the scene is mostly flat
+  // colour, so 1.5x looks the same and renders far fewer pixels.
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2));
+  // Reading shader logs forces the driver to finish each compile
+  // synchronously (~1 s on load). Keep it for development only.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
+  // The desk is static: redraw the shadow map only when a shadow caster
+  // or the lighting changes, not on every scroll frame.
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  let castingPass = true;
+  let compiled = false;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.setClearColor(0x000000, 0);
 
@@ -618,7 +630,8 @@ export function createVoxelRenderer(
   }
 
   function render() {
-    if (disposed) return;
+    // Nothing draws until the shaders are compiled (see start()).
+    if (disposed || !compiled) return;
 
     const motion = !options.reducedMotion;
 
@@ -652,9 +665,14 @@ export function createVoxelRenderer(
     // The chair and developer turn see-through as the camera passes.
     const passOpacity = 1 - clamp01((dive - 0.12) / 0.3);
     for (const material of passMaterials) material.opacity = passOpacity;
+    const cast = passOpacity > 0.6;
+    if (cast !== castingPass) {
+      castingPass = cast;
+      renderer.shadowMap.needsUpdate = true;
+    }
     for (const mesh of passMeshes) {
       mesh.visible = passOpacity > 0.01;
-      mesh.castShadow = passOpacity > 0.6;
+      mesh.castShadow = cast;
     }
 
     // Once they are gone, clear anything else between the camera
@@ -731,17 +749,29 @@ export function createVoxelRenderer(
       if (next === theme) return;
       theme = next;
       applyLighting();
+      renderer.shadowMap.needsUpdate = true;
       scheduleRender();
     },
     resize,
     start() {
       resize();
-      return new Promise((resolve) => {
-        requestAnimationFrame(() => {
-          render();
-          resolve();
-        });
-      });
+      // Compile every shader before the first frame. compileAsync uses
+      // KHR_parallel_shader_compile where available, so the GPU driver
+      // compiles off the main thread; a synchronous first render() froze
+      // the page for ~2 s while it linked each program.
+      return renderer
+        .compileAsync(scene, camera)
+        .catch(() => undefined)
+        .then(
+          () =>
+            new Promise<void>((resolve) => {
+              compiled = true;
+              requestAnimationFrame(() => {
+                if (!disposed) render();
+                resolve();
+              });
+            })
+        );
     },
     dispose() {
       disposed = true;

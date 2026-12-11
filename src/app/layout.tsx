@@ -26,11 +26,10 @@ const sans = Geist({
   display: "swap",
 });
 
-// Headlines: Archivo with its width axis. Headings use the normal
-// width; the homepage wordmark uses the expanded (125%) cut.
+// Headlines: Archivo (normal width only; the width axis was unused
+// and tripled the file size).
 const display = Archivo({
   subsets: ["latin"],
-  axes: ["wdth"],
   variable: "--font-brand-display",
   display: "swap",
 });
@@ -50,6 +49,8 @@ const serif = Instrument_Serif({
   style: ["normal", "italic"],
   variable: "--font-brand-serif",
   display: "swap",
+  // Below the fold only: don't compete with first-screen fonts.
+  preload: false,
 });
 
 // Labels, data and code.
@@ -59,12 +60,14 @@ const pixel = VT323({
   weight: "400",
   variable: "--font-brand-pixel",
   display: "swap",
+  preload: false,
 });
 
 const mono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-brand-mono",
   display: "swap",
+  preload: false,
 });
 
 /* =========================================
@@ -106,8 +109,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f2ff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0a17" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
   ],
 };
 

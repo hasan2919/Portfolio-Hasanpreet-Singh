@@ -1,20 +1,17 @@
-"use client";
-
-import type { ReactNode } from "react";
-
-import { motion } from "motion/react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { animationConfig } from "@/config/site";
 
 /* =========================================
    FADE IN
-   Entrance animation that runs on mount.
+   Entrance animation that runs on first paint.
 
-   Reduced motion: MotionConfig (reducedMotion =
-   "user") in AppProviders disables the movement,
-   leaving only a quick opacity change. Without
-   JavaScript, a <noscript> rule in the root layout
-   forces [data-animate] content to be visible.
+   Pure CSS (.fade-in in globals.css): the content
+   is server-rendered and starts animating as soon
+   as it paints, without waiting for JavaScript.
+   This keeps headings and descriptions out of the
+   critical path (LCP). Reduced motion: no
+   animation at all.
 ========================================= */
 
 type Direction = "up" | "down" | "left" | "right" | "none";
@@ -44,28 +41,23 @@ export function FadeIn({
   direction = "up",
   as = "div",
 }: FadeInProps) {
-  if (!animationConfig.enabled) {
-    const Tag = as;
+  const Tag = as;
 
+  if (!animationConfig.enabled) {
     return <Tag className={className}>{children}</Tag>;
   }
 
-  const MotionTag = motion[as];
   const offset = offsets[direction];
+  const style = {
+    "--fade-x": `${offset.x}px`,
+    "--fade-y": `${offset.y}px`,
+    "--fade-duration": `${duration}s`,
+    "--fade-delay": `${delay}s`,
+  } as CSSProperties;
 
   return (
-    <MotionTag
-      data-animate=""
-      className={className}
-      initial={{ opacity: 0, x: offset.x, y: offset.y }}
-      animate={{ opacity: 1, x: 0, y: 0 }}
-      transition={{
-        duration,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
+    <Tag className={className ? `fade-in ${className}` : "fade-in"} style={style}>
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

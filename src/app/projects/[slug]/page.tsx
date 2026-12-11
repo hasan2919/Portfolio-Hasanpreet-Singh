@@ -394,7 +394,7 @@ export default async function ProjectDetailPage(
             </div>
           ) : null}
 
-          <div className="rounded-card border border-transparent bg-[#7a27f8] p-6 text-white shadow-glow">
+          <div className="rounded-card border border-transparent bg-[#0f766e] p-6 text-white shadow-glow">
             <h2 className="text-base text-white">Hiring for a role like this?</h2>
             <p className="mt-2 text-sm text-white/90">
               I&apos;m open to Software Development Engineer and Full-Stack
@@ -402,7 +402,7 @@ export default async function ProjectDetailPage(
             </p>
             <ButtonLink
               href="/contact?type=job"
-              className="mt-4 bg-none bg-white text-[#0d0a17] shadow-none hover:bg-white/90 hover:filter-none"
+              className="mt-4 bg-none bg-white text-[#0f1b2d] shadow-none hover:bg-white/90 hover:filter-none"
               fullWidth
             >
               Contact me about a role

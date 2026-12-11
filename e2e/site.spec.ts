@@ -80,12 +80,42 @@ test("GitHub is in the header (desktop/tablet) or the mobile menu (mobile)", asy
   }
 });
 
-test("the Luvé screenshot is not published", async ({ page, request }) => {
-  const response = await request.get("/images/projects/fashion-store-home.jpg");
-  expect(response.status()).toBe(404);
+test("the Luvé screenshot is published (owner's request)", async ({ page, request }) => {
+  const response = await request.get("/images/projects/fashion-store-home.webp");
+  expect(response.status()).toBe(200);
 
   await page.goto("/projects/fashion-ecommerce-store");
-  await expect(page.locator('img[src*="fashion-store-home"]')).toHaveCount(0);
+  await expect(page.locator('img[src*="fashion-store-home"]').first()).toBeAttached();
+});
+
+test("the projects showcase lists every project with role, status and links", async ({ page, request }) => {
+  await page.goto("/projects");
+  const showcase = page.locator("#projects");
+  const titles = [
+    "FuelEx",
+    "PTE Preparation Platform",
+    "IELTS Preparation Platform",
+    "IELTS & PTE Mobile Applications",
+    "Fresho",
+    "Luvé Fashion E-commerce Store",
+  ];
+  for (const title of titles) {
+    const block = showcase.getByRole("article", { name: title, exact: true });
+    await expect(block).toBeVisible();
+    await expect(block.getByText("My role")).toBeVisible();
+  }
+  // Every case-study link resolves.
+  const hrefs = await showcase.locator('article a[href^="/projects/"]').evaluateAll((links) =>
+    Array.from(new Set(links.map((link) => link.getAttribute("href") ?? "")))
+  );
+  expect(hrefs.length).toBeGreaterThanOrEqual(4);
+  for (const href of hrefs) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  // No horizontal overflow at this viewport.
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+
 });
 
 test("FuelEx shows the confirmed role and stack", async ({ page }) => {
@@ -98,8 +128,37 @@ test("FuelEx shows the confirmed role and stack", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "System flow" })).toBeVisible();
 });
 
-test("projects without a confirmed stack hide the technologies box", async ({ page }) => {
+test("Luvé links to its live demo", async ({ page }) => {
   await page.goto("/projects/fashion-ecommerce-store");
-  await expect(page.getByRole("heading", { name: "Technologies" })).toHaveCount(0);
-  await expect(page.getByText("published after confirmation")).toHaveCount(0);
+  await expect(page.locator('a[href="https://luve-lilac.vercel.app/"]').first()).toBeVisible();
+  await page.goto("/projects");
+  const live = page.getByRole("article", { name: "Luvé Fashion E-commerce Store" }).getByRole("link", { name: /Live demo/ });
+  await expect(live).toHaveAttribute("target", "_blank");
+  await expect(live).toHaveAttribute("rel", /noopener/);
+});
+
+test("every project screenshot is shown and opens in the viewer", async ({ page }) => {
+  await page.goto("/projects");
+  const fuelex = page.locator("#projects").getByRole("article", { name: "FuelEx", exact: true });
+  // FuelEx has 7 screenshots: the hero plus 6 in the grid.
+  await expect(fuelex.getByRole("button", { name: /^Open screenshot \d+ of 7/ })).toHaveCount(7);
+
+  await fuelex.getByRole("button", { name: /^Open screenshot 1 of 7/ }).click();
+  const viewer = page.getByRole("dialog", { name: "FuelEx screenshots" });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByText("1 / 7")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(viewer.getByText("2 / 7")).toBeVisible();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(viewer.getByText("7 / 7")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+});
+
+test("Fresho shows its showcase images and all 19 app screens", async ({ page }) => {
+  await page.goto("/projects");
+  const fresho = page.locator("#projects").getByRole("article", { name: "Fresho", exact: true });
+  await expect(fresho.getByRole("button", { name: /^Open screenshot \d+ of 24/ })).toHaveCount(24);
+  await expect(fresho.getByRole("list", { name: "Fresho app screens" }).getByRole("listitem")).toHaveCount(19);
 });

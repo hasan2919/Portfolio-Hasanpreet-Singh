@@ -120,7 +120,7 @@ export function PuppyViewer({ onClose }: { onClose: () => void }) {
   };
 
   const control =
-    "inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 font-mono text-xs tracking-wide text-white/85 uppercase backdrop-blur transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff8a33]";
+    "inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 font-mono text-xs tracking-wide text-white/85 uppercase backdrop-blur transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5fd3c1]";
 
   return createPortal(
     <div
@@ -130,11 +130,11 @@ export function PuppyViewer({ onClose }: { onClose: () => void }) {
       aria-labelledby="puppy-viewer-title"
       data-lenis-prevent=""
       onKeyDown={handleKeyDown}
-      className="puppy-viewer fixed inset-0 z-[100] overflow-hidden bg-[#0b0814] text-white"
+      className="puppy-viewer fixed inset-0 z-[100] overflow-hidden bg-[#0b1220] text-white"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_55%,rgba(122,39,248,0.28),transparent_70%),radial-gradient(40%_35%_at_50%_80%,rgba(255,138,51,0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_55%,rgba(47,111,154,0.3),transparent_70%),radial-gradient(40%_35%_at_50%_80%,rgba(95,211,193,0.12),transparent_70%)]"
       />
 
       {/* Stage */}
@@ -158,7 +158,7 @@ export function PuppyViewer({ onClose }: { onClose: () => void }) {
       {/* Header */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-5 sm:p-8">
         <div>
-          <p className="font-mono text-[0.7rem] tracking-[0.22em] text-[#ffa15c] uppercase">3D model · three.js</p>
+          <p className="font-mono text-[0.7rem] tracking-[0.22em] text-[#86e0d2] uppercase">3D model · three.js</p>
           <h2 id="puppy-viewer-title" className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
             Footer puppy
           </h2>
@@ -189,7 +189,7 @@ export function PuppyViewer({ onClose }: { onClose: () => void }) {
               ["vertices", stats.vertices],
             ] as const
           ).map(([label, value]) => (
-            <div key={label} className="border-l border-[#ff8a33]/60 pl-3">
+            <div key={label} className="border-l border-[#5fd3c1]/60 pl-3">
               <dt className="tracking-[0.18em] text-white/45 uppercase">{label}</dt>
               <dd className="mt-0.5 text-lg text-white tabular-nums">{value.toLocaleString("en-US")}</dd>
             </div>
@@ -200,10 +200,10 @@ export function PuppyViewer({ onClose }: { onClose: () => void }) {
       {/* Controls */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-5 sm:p-8">
         <div className="flex flex-wrap justify-center gap-2">
-          <button type="button" onClick={toggleAutoRotate} aria-pressed={autoRotate} className={cn(control, autoRotate && "border-[#ff8a33]/70 text-[#ffa15c]")}>
+          <button type="button" onClick={toggleAutoRotate} aria-pressed={autoRotate} className={cn(control, autoRotate && "border-[#5fd3c1]/70 text-[#86e0d2]")}>
             Auto-rotate
           </button>
-          <button type="button" onClick={toggleWireframe} aria-pressed={wireframe} className={cn(control, wireframe && "border-[#ff8a33]/70 text-[#ffa15c]")}>
+          <button type="button" onClick={toggleWireframe} aria-pressed={wireframe} className={cn(control, wireframe && "border-[#5fd3c1]/70 text-[#86e0d2]")}>
             Wireframe
           </button>
           <button type="button" onClick={() => sceneRef.current?.resetView()} className={control}>

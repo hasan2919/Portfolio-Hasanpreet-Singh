@@ -13,7 +13,7 @@ import { primarySkills } from "@/data/skills";
 
    1. Facts in pixel type along the top; the
       statement types out line by line (last line
-      in violet with an RGB split).
+      in teal with an RGB split).
    2. A blocky pixel dissolve rises from the bottom
       and reveals the light page, where the same
       statement is set in the serif face.
@@ -93,7 +93,7 @@ export function PixelStatement() {
           const fill = front - edge;
           if (fill <= 0) continue;
           g.globalAlpha = clamp01(fill * 6);
-          g.fillStyle = fill < 0.08 ? "#9a8fb8" : surface;
+          g.fillStyle = fill < 0.08 ? "#8fa1b5" : surface;
           g.fillRect(column * CELL, row * CELL, CELL + 0.5, CELL + 0.5);
         }
       }
@@ -162,7 +162,7 @@ export function PixelStatement() {
       </h2>
       <p className="sr-only">{LINES.join(" ")}</p>
 
-      <div className="sticky top-0 h-svh overflow-hidden bg-[#07040f] text-[#efeaff] static-layout:static static-layout:h-auto static-layout:bg-surface static-layout:py-28 static-layout:text-foreground">
+      <div className="sticky top-0 h-svh overflow-hidden bg-[#070c16] text-[#eef1ec] static-layout:static static-layout:h-auto static-layout:bg-surface static-layout:py-28 static-layout:text-foreground">
         {/* Facts along the top, in pixel type. */}
         <dl
           ref={factsRef}
@@ -197,7 +197,7 @@ export function PixelStatement() {
               className={
                 "block max-w-[calc(var(--typed,999)*1ch)] overflow-hidden whitespace-nowrap " +
                 (index === ACCENT_LINE
-                  ? "text-[#a77bff] [text-shadow:-2px_0_rgb(255_60_120/0.75),2px_0_rgb(60_220_255/0.75)]"
+                  ? "text-[#5fd3c1] [text-shadow:-2px_0_rgb(255_90_90/0.5),2px_0_rgb(90_180_255/0.5)]"
                   : "[text-shadow:-1px_0_rgb(255_60_120/0.35),1px_0_rgb(60_220_255/0.35)]")
               }
             >

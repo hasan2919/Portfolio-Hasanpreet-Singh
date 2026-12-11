@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 
-import { ProjectShowcase3D } from "@/components/home/showcase/ProjectShowcase3D";
+import { ProjectShowcase } from "@/components/projects/showcase/ProjectShowcase";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CallToAction } from "@/components/sections/CallToAction";
-import { projects } from "@/data/projects";
 import { navigationCTA } from "@/data/navigation";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Projects: Full-Stack Web & Mobile",
   description:
-    "Full-stack projects by Hasanpreet Singh: PTE and IELTS preparation platforms (React, Next.js, Node.js, React Native, AWS), FuelEx, an offline-first petrol pump management system, and a fashion e-commerce store.",
+    "Full-stack projects by Hasanpreet Singh: PTE and IELTS preparation platforms (React, Next.js, Node.js, React Native, AWS), FuelEx, an offline-first petrol pump management system, and IELTS and PTE Android and iOS apps, and the Luvé fashion e-commerce store.",
   path: "/projects",
 });
 
@@ -21,10 +20,10 @@ export default function ProjectsPage() {
         eyebrow="Portfolio"
         title="Projects & Case Studies"
         highlight="Case Studies"
-        description="Production platforms built at Cybrik Solutions and independent software projects. Scroll through each project and open it for its features, challenges and solutions."
+        description="Production platforms built at Cybrik Solutions and independent products: web applications, Android and iOS apps, and full-stack systems. Each project shows my role, the stack and the key features; open a case study for the full story."
       />
 
-      {projects.length > 0 ? <ProjectShowcase3D projects={projects} viewAll={null} /> : null}
+      <ProjectShowcase showHeading={false} />
 
       <CallToAction
         eyebrow="Hiring?"

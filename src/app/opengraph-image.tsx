@@ -22,8 +22,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(ellipse at 50% 0%, rgba(155,107,255,0.45), transparent 60%), #0d0a17",
-          color: "#f4f1fb",
+            "radial-gradient(ellipse at 50% 0%, rgba(95,211,193,0.28), transparent 60%), #0b1220",
+          color: "#eef1ec",
           fontFamily: "sans-serif",
         }}
       >
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
               width: "72px",
               height: "72px",
               borderRadius: "999px",
-              background: "#7a27f8",
+              background: "#0f766e",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
           >
             HS
           </div>
-          <div style={{ fontSize: "26px", color: "#cbb8ff" }}>
+          <div style={{ fontSize: "26px", color: "#86e0d2" }}>
             Portfolio
           </div>
         </div>

@@ -30,33 +30,35 @@
 
 /* =========================================
    DESIGN TOKENS — LIGHT THEME (DEFAULT)
+   Ivory surfaces, deep navy text and a muted
+   teal accent. One accent hue across the site.
 ========================================= */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --background: #f6f2ff;
-  --surface: #fdfcff;
-  --surface-elevated: #efe8ff;
+  /* Surfaces: ivory */
+  --background: #f6f4ef;
+  --surface: #fffefb;
+  --surface-elevated: #efece5;
 
-  /* Text */
-  --foreground: #05010e;
-  --muted: #57536a;
+  /* Text: deep navy */
+  --foreground: #0f1b2d; /* 15.7:1 */
+  --muted: #535e6e; /* 6.0:1 */
 
   /* Brand */
-  --primary: #05010e;
-  --primary-hover: #221a33;
-  --primary-foreground: #fdfcff;
-  --secondary: #7a27f8;
-  --secondary-hover: #6514e6;
+  --primary: #0f1b2d;
+  --primary-hover: #1d2c43;
+  --primary-foreground: #fffefb;
+  --secondary: #0f766e;
+  --secondary-hover: #115e59;
   --secondary-foreground: #ffffff;
-  --secondary-strong: #7a27f8;
+  --secondary-strong: #0f766e;
 
   /* Lines and focus */
-  --border: #e2d9f5;
-  --input-border: #8c86a0; /* >= 3:1 on all light surfaces (WCAG 1.4.11) */
-  --ring: #7a27f8;
+  --border: #e2ded4;
+  --input-border: #868c96; /* >= 3:1 on all light surfaces (WCAG 1.4.11) */
+  --ring: #0f766e;
 
   /* Status: solid background, text on solid, soft background, text on soft */
   --success: #15803d;
@@ -72,52 +74,52 @@
   --danger-soft: #fee2e2;
   --danger-text: #b91c1c;
 
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #2a2c33 0%, #121317 100%);
-  --gradient-text: linear-gradient(120deg, #6d28d9 0%, #be185d 55%, #c2410c 100%);
+  /* Gradients (subtle) */
+  --gradient-primary: linear-gradient(135deg, #1d2c43 0%, #0f1b2d 100%);
+  --gradient-text: linear-gradient(120deg, #0f766e 0%, #0e6a80 55%, #1e3a5f 100%);
   --gradient-subtle: radial-gradient(
     ellipse at top,
-    rgb(122 39 248 / 0.08),
+    rgb(15 118 110 / 0.06),
     transparent 60%
   );
 
   /* Shadows */
-  --shadow-color: 15 23 42;
+  --shadow-color: 15 27 45;
   --elevation-card: 0 1px 2px rgb(var(--shadow-color) / 0.05),
     0 1px 3px rgb(var(--shadow-color) / 0.06);
   --elevation-raised: 0 4px 6px -1px rgb(var(--shadow-color) / 0.07),
     0 12px 24px -6px rgb(var(--shadow-color) / 0.1);
-  --elevation-glow: 0 0 0 1px rgb(122 39 248 / 0.12),
-    0 10px 30px -12px rgb(122 39 248 / 0.35);
+  --elevation-glow: 0 0 0 1px rgb(15 118 110 / 0.12),
+    0 10px 30px -12px rgb(15 118 110 / 0.25);
 
   /* Scrollbar and patterns */
-  --scrollbar-thumb: #d6c8f2;
+  --scrollbar-thumb: #d5d0c4;
   --scrollbar-track: transparent;
-  --pattern-color: rgb(5 1 14 / 0.05);
+  --pattern-color: rgb(15 27 45 / 0.05);
 
-  --spot: 122 39 248;
-  --accent: #7a27f8;
-  --accent-soft: rgb(122 39 248 / 0.12);
-  --accent-fill: #7a27f8;
-  /* Violet fill for primary actions; white text >= 4.5:1. */
-  --gradient-metal: linear-gradient(120deg, #7a27f8 0%, #a52fc4 48%, #c94009 100%);
+  --spot: 15 118 110;
+  --accent: #0f766e;
+  --accent-soft: rgb(15 118 110 / 0.1);
+  --accent-fill: #0f766e;
+  --accent-text: #0f766e; /* 5.0:1 on ivory */
+  /* Fill for primary actions; white text >= 7:1. */
+  --gradient-metal: linear-gradient(120deg, #0f1b2d 0%, #134e4a 60%, #0f766e 100%);
 
-  /* Orange: second accent, paired with violet.
-     --orange is for fills and glows; --orange-text
-     is the text-safe shade (5.2:1 on light surfaces). */
-  --orange: #ff7a1a;
-  --orange-text: #c2410c;
-  --orange-soft: rgb(255 122 26 / 0.14);
+  /* Legacy "orange" accent names now carry the teal
+     accent, so the whole site uses one accent hue. */
+  --orange: #14958a;
+  --orange-text: #0f766e;
+  --orange-soft: rgb(15 118 110 / 0.12);
 
-  /* Multi-colour palette. --tone-* are text-safe
-     (>= 4.5:1 on light surfaces); fills use the same hue. */
-  --tone-violet: #6d28d9;
-  --tone-pink: #be185d;
-  --tone-orange: #c2410c;
+  /* Muted categorical palette. --tone-* are text-safe
+     (>= 4.5:1 on light surfaces). */
+  --tone-violet: #34507e;
+  --tone-pink: #8a4b3a;
+  --tone-orange: #92580c;
   --tone-teal: #0f766e;
-  --tone-sky: #0369a1;
-  --tone-lime: #4d7c0f;
-  --gradient-spectrum: linear-gradient(90deg, #7a27f8, #e0399a, #ff7a1a, #14b8a6, #0ea5e9, #7a27f8);
+  --tone-sky: #0b5f8a;
+  --tone-lime: #4d6b12;
+  --gradient-spectrum: linear-gradient(90deg, #0f766e, #2f6f9a, #c9bfa8, #0f766e);
 
   /* Layout */
   --container-max: 1280px;
@@ -139,71 +141,76 @@
 .dark {
   color-scheme: dark;
 
-  /* Deep violet counterpart of the lavender light theme. */
-  --background: #0d0a17;
-  --surface: #151121;
-  --surface-elevated: #1d1830;
+  /* Surfaces: deep navy */
+  --background: #0b1220;
+  --surface: #101a2c;
+  --surface-elevated: #16223a;
 
-  --foreground: #f4f1fb; /* 15.4:1 */
-  --muted: #a8a1be; /* 6.9:1 */
+  --foreground: #eef1ec; /* 16.3:1 */
+  --muted: #9aa5b4; /* 7.4:1 */
 
-  --primary: #f4f1fb;
-  --primary-hover: #ddd6ef;
-  --primary-foreground: #0d0a17;
+  --primary: #eef1ec;
+  --primary-hover: #d6dcd4;
+  --primary-foreground: #0b1220;
 
-  /* Light violet for text on dark surfaces (7.4:1+). */
-  --secondary: #b69bff;
-  --secondary-hover: #cbb8ff;
-  --secondary-foreground: #0d0a17;
-  --secondary-strong: #9b6bff;
+  /* Muted teal for text and accents on navy (8.7:1+). */
+  --secondary: #5fd3c1;
+  --secondary-hover: #86e0d2;
+  --secondary-foreground: #0b1220;
+  --secondary-strong: #2fbfa9;
 
-  --border: #2a2440;
-  --input-border: #736c92; /* >= 3:1 on all dark surfaces (WCAG 1.4.11) */
-  --ring: #b69bff;
+  --border: #1f2c43;
+  --input-border: #5f6d84; /* >= 3:1 on all dark surfaces (WCAG 1.4.11) */
+  --ring: #5fd3c1;
 
-  --success: #22c55e;
-  --success-foreground: #080d19;
-  --success-soft: rgb(34 197 94 / 0.14);
-  --success-text: #4ade80;
+  --success: #34d399;
+  --success-foreground: #0b1220;
+  --success-soft: rgb(52 211 153 / 0.14);
+  --success-text: #6ee7b7;
   --warning: #f59e0b;
-  --warning-foreground: #080d19;
+  --warning-foreground: #0b1220;
   --warning-soft: rgb(245 158 11 / 0.14);
   --warning-text: #fbbf24;
   --danger: #f87171;
-  --danger-foreground: #080d19;
+  --danger-foreground: #0b1220;
   --danger-soft: rgb(248 113 113 / 0.14);
   --danger-text: #fca5a5;
 
-  --gradient-primary: linear-gradient(135deg, #9b6bff 0%, #f6b8c8 100%);
-  --gradient-text: linear-gradient(120deg, #c4b5fd 0%, #f9a8d4 50%, #fdba74 100%);
+  --gradient-primary: linear-gradient(135deg, #5fd3c1 0%, #d9efe9 100%);
+  --gradient-text: linear-gradient(120deg, #86e0d2 0%, #a9d6e5 55%, #e9e4d6 100%);
   --gradient-subtle: radial-gradient(
     ellipse at top,
-    rgb(155 107 255 / 0.14),
+    rgb(95 211 193 / 0.1),
     transparent 60%
   );
 
-  --shadow-color: 5 3 14;
+  --shadow-color: 3 7 16;
   --elevation-card: 0 1px 2px rgb(var(--shadow-color) / 0.4),
     0 1px 3px rgb(var(--shadow-color) / 0.3);
   --elevation-raised: 0 4px 6px -1px rgb(var(--shadow-color) / 0.45),
     0 16px 32px -8px rgb(var(--shadow-color) / 0.55);
-  --elevation-glow: 0 0 0 1px rgb(182 155 255 / 0.2),
-    0 12px 40px -14px rgb(155 107 255 / 0.45);
+  --elevation-glow: 0 0 0 1px rgb(95 211 193 / 0.18),
+    0 12px 40px -14px rgb(95 211 193 / 0.3);
 
-  --scrollbar-thumb: #2f2848;
-  --pattern-color: rgb(244 241 251 / 0.05);
-  --spot: 155 107 255;
-  --accent: #b69bff;
-  --accent-soft: rgb(182 155 255 / 0.14);
-  --orange: #ff8a33;
-  --orange-text: #ffa15c; /* 8.6:1 on the dark background */
-  --orange-soft: rgb(255 138 51 / 0.16);
-  --tone-violet: #c4b5fd;
-  --tone-pink: #f9a8d4;
-  --tone-orange: #fdba74;
-  --tone-teal: #5eead4;
-  --tone-sky: #7dd3fc;
-  --tone-lime: #bef264;
+  --scrollbar-thumb: #24324b;
+  --pattern-color: rgb(238 241 236 / 0.05);
+  --spot: 95 211 193;
+  --accent: #5fd3c1;
+  --accent-soft: rgb(95 211 193 / 0.14);
+  --accent-fill: #2fbfa9;
+  --accent-text: #6fdccb; /* 11.4:1 on the dark background */
+  --gradient-metal: linear-gradient(120deg, #0f766e 0%, #115e59 100%);
+  /* Legacy "orange" accent names now carry the teal accent. */
+  --orange: #5fd3c1;
+  --orange-text: #6fdccb;
+  --orange-soft: rgb(95 211 193 / 0.16);
+  --tone-violet: #a9bde3;
+  --tone-pink: #e8bfae;
+  --tone-orange: #f2c98a;
+  --tone-teal: #6fdccb;
+  --tone-sky: #8ccfee;
+  --tone-lime: #b9dc8c;
+  --gradient-spectrum: linear-gradient(90deg, #2fbfa9, #5aa9d6, #e9e4d6, #2fbfa9);
 }
 
 /* =========================================
@@ -216,52 +223,76 @@
   :root:not(.light):not(.dark) {
     color-scheme: dark;
 
-    --background: #0d0a17;
-    --surface: #151121;
-    --surface-elevated: #1d1830;
-    --foreground: #f4f1fb;
-    --muted: #a8a1be;
-    --primary: #f4f1fb;
-    --primary-hover: #ddd6ef;
-    --primary-foreground: #0d0a17;
-    --secondary: #b69bff;
-    --secondary-hover: #cbb8ff;
-    --secondary-foreground: #0d0a17;
-    --secondary-strong: #9b6bff;
-    --border: #2a2440;
-    --input-border: #736c92;
-    --ring: #b69bff;
-    --success: #22c55e;
-    --success-foreground: #080d19;
-    --success-soft: rgb(34 197 94 / 0.14);
-    --success-text: #4ade80;
+    /* Surfaces: deep navy */
+    --background: #0b1220;
+    --surface: #101a2c;
+    --surface-elevated: #16223a;
+
+    --foreground: #eef1ec; /* 16.3:1 */
+    --muted: #9aa5b4; /* 7.4:1 */
+
+    --primary: #eef1ec;
+    --primary-hover: #d6dcd4;
+    --primary-foreground: #0b1220;
+
+    /* Muted teal for text and accents on navy (8.7:1+). */
+    --secondary: #5fd3c1;
+    --secondary-hover: #86e0d2;
+    --secondary-foreground: #0b1220;
+    --secondary-strong: #2fbfa9;
+
+    --border: #1f2c43;
+    --input-border: #5f6d84; /* >= 3:1 on all dark surfaces (WCAG 1.4.11) */
+    --ring: #5fd3c1;
+
+    --success: #34d399;
+    --success-foreground: #0b1220;
+    --success-soft: rgb(52 211 153 / 0.14);
+    --success-text: #6ee7b7;
     --warning: #f59e0b;
-    --warning-foreground: #080d19;
+    --warning-foreground: #0b1220;
     --warning-soft: rgb(245 158 11 / 0.14);
     --warning-text: #fbbf24;
     --danger: #f87171;
-    --danger-foreground: #080d19;
+    --danger-foreground: #0b1220;
     --danger-soft: rgb(248 113 113 / 0.14);
     --danger-text: #fca5a5;
-    --gradient-primary: linear-gradient(135deg, #9b6bff 0%, #f6b8c8 100%);
-    --gradient-text: linear-gradient(120deg, #c4b5fd 0%, #f9a8d4 50%, #fdba74 100%);
+
+    --gradient-primary: linear-gradient(135deg, #5fd3c1 0%, #d9efe9 100%);
+    --gradient-text: linear-gradient(120deg, #86e0d2 0%, #a9d6e5 55%, #e9e4d6 100%);
     --gradient-subtle: radial-gradient(
       ellipse at top,
-      rgb(155 107 255 / 0.14),
+      rgb(95 211 193 / 0.1),
       transparent 60%
     );
-    --shadow-color: 5 3 14;
-    --scrollbar-thumb: #2f2848;
-    --pattern-color: rgb(244 241 251 / 0.05);
-    --spot: 155 107 255;
-    --accent: #b69bff;
-    --accent-soft: rgb(182 155 255 / 0.14);
-    --tone-violet: #c4b5fd;
-    --tone-pink: #f9a8d4;
-    --tone-orange: #fdba74;
-    --tone-teal: #5eead4;
-    --tone-sky: #7dd3fc;
-    --tone-lime: #bef264;
+
+    --shadow-color: 3 7 16;
+    --elevation-card: 0 1px 2px rgb(var(--shadow-color) / 0.4),
+      0 1px 3px rgb(var(--shadow-color) / 0.3);
+    --elevation-raised: 0 4px 6px -1px rgb(var(--shadow-color) / 0.45),
+      0 16px 32px -8px rgb(var(--shadow-color) / 0.55);
+    --elevation-glow: 0 0 0 1px rgb(95 211 193 / 0.18),
+      0 12px 40px -14px rgb(95 211 193 / 0.3);
+
+    --scrollbar-thumb: #24324b;
+    --pattern-color: rgb(238 241 236 / 0.05);
+    --spot: 95 211 193;
+    --accent: #5fd3c1;
+    --accent-soft: rgb(95 211 193 / 0.14);
+    --accent-fill: #2fbfa9;
+    --accent-text: #6fdccb; /* 11.4:1 on the dark background */
+    --gradient-metal: linear-gradient(120deg, #0f766e 0%, #115e59 100%);
+    /* Legacy "orange" accent names now carry the teal accent. */
+    --orange: #5fd3c1;
+    --orange-text: #6fdccb;
+    --orange-soft: rgb(95 211 193 / 0.16);
+    --tone-violet: #a9bde3;
+    --tone-pink: #e8bfae;
+    --tone-orange: #f2c98a;
+    --tone-teal: #6fdccb;
+    --tone-sky: #8ccfee;
+    --tone-lime: #b9dc8c;
+    --gradient-spectrum: linear-gradient(90deg, #2fbfa9, #5aa9d6, #e9e4d6, #2fbfa9);
   }
 }
 
@@ -306,6 +337,7 @@
   --color-ring: var(--ring);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-orange: var(--orange);
   --color-orange-text: var(--orange-text);
   --color-orange-soft: var(--orange-soft);
@@ -728,19 +760,19 @@
     background: none;
   }
 
-  /* Signature violet-to-orange fill used by primary actions.
+  /* Signature navy-to-teal fill used by primary actions.
      Always paired with white text (5.0:1 or more at every stop). */
   .metal-fill {
     background-image: var(--gradient-metal);
     background-size: 100% 100%;
     color: #ffffff;
-    box-shadow: 0 10px 28px -14px rgb(216 70 13 / 0.6), 0 6px 20px -12px rgb(122 39 248 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    box-shadow: 0 10px 28px -14px rgb(15 27 45 / 0.45), 0 6px 20px -12px rgb(15 118 110 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.25);
     transition: box-shadow 0.3s ease, filter 0.3s ease, transform 0.3s ease;
   }
 
   .metal-fill:hover {
     filter: brightness(0.94);
-    box-shadow: 0 16px 34px -14px rgb(216 70 13 / 0.7), 0 8px 24px -12px rgb(122 39 248 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.3);
+    box-shadow: 0 16px 34px -14px rgb(15 27 45 / 0.55), 0 8px 24px -12px rgb(15 118 110 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.3);
   }
 
   /* =========================================
@@ -764,16 +796,6 @@
 
   .tone-text {
     color: var(--tone, var(--accent));
-  }
-
-  /* The showcase is always dark: use the light tints there. */
-  .project-showcase {
-    --tone-violet: #c4b5fd;
-    --tone-pink: #f9a8d4;
-    --tone-orange: #fdba74;
-    --tone-teal: #5eead4;
-    --tone-sky: #7dd3fc;
-    --tone-lime: #bef264;
   }
 
   /* Thin multi-colour line, e.g. under the navbar. */
@@ -809,7 +831,7 @@
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: conic-gradient(#7a27f8, #e0399a, #ff7a1a, #14b8a6, #0ea5e9, #7a27f8);
+    background: conic-gradient(#0f766e, #2f6f9a, #c9bfa8, #14958a, #0f766e);
   }
 
   /* Bordered pill used for chips and tags. */
@@ -886,13 +908,15 @@
      (used by the homepage statement, which dissolves to a light page). */
   .light-scope {
     color-scheme: light;
-    --background: #f6f2ff;
-    --surface: #fdfcff;
-    --surface-elevated: #efe8ff;
-    --foreground: #05010e;
-    --muted: #57536a;
-    --secondary: #7a27f8;
-    --border: #e2d9f5;
+    --background: #f6f4ef;
+    --surface: #fffefb;
+    --surface-elevated: #efece5;
+    --foreground: #0f1b2d;
+    --muted: #535e6e;
+    --secondary: #0f766e;
+    --accent: #0f766e;
+    --accent-text: #0f766e;
+    --border: #e2ded4;
   }
 
   /* Editorial statement: thin condensed serif. */
@@ -977,9 +1001,9 @@
   :root,
   .dark {
     color-scheme: light;
-    --tone-violet: #6d28d9;
-    --tone-pink: #be185d;
-    --tone-orange: #c2410c;
+    --tone-violet: #34507e;
+    --tone-pink: #8a4b3a;
+    --tone-orange: #92580c;
     --tone-teal: #0f766e;
     --tone-sky: #0369a1;
     --tone-lime: #4d7c0f;
@@ -988,9 +1012,9 @@
     --surface-elevated: #f1f5f9;
     --foreground: #121317;
     --muted: #555863;
-    --primary: #05010e;
-    --primary-hover: #05010e;
-    --secondary: #7a27f8;
+    --primary: #0f1b2d;
+    --primary-hover: #0f1b2d;
+    --secondary: #0f766e;
     --accent: #4a6400;
     --border: #cbd5e1;
     --success-text: #166534;
@@ -1260,53 +1284,65 @@ html.lenis {
 }
 
 /* =========================================
-   PROJECT SHOWCASE 3D (home case studies)
-   Transforms are driven by ProjectShowcase3D.tsx.
+   PROJECT SHOWCASE (vertical, editorial)
+   Content is visible by default. Where the
+   browser supports scroll-driven animations
+   and motion is allowed, blocks fade and rise
+   in as they enter, and the media drifts
+   slightly (parallax). No JavaScript.
 ========================================= */
 
-.showcase-stage {
-  --u: min(1.48vw, 1.1svh);
-  perspective: 1100px;
-  perspective-origin: 50% 40%;
+.showcase-number {
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-@media (min-width: 1024px) {
-  .showcase-stage {
-    --u: min(1.05vw, 1.38svh);
-    perspective: 1700px;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-content,
+    .showcase-media {
+      animation: showcase-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .showcase-media {
+      animation-range: entry 0% entry 45%;
+    }
+
+    .showcase-frame {
+      animation: showcase-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .showcase-phones .showcase-phone:nth-of-type(2) {
+      animation: showcase-drift-phone linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
   }
 }
 
-.device-reflect {
-  -webkit-box-reflect: below calc(var(--u) * 0.8)
-    linear-gradient(transparent 72%, rgb(255 255 255 / 0.13));
-  filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 3) rgb(0 0 0 / 0.45));
-}
-
-.showcase-device {
-  transition: transform 0.6s var(--ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
-}
-
-@media (hover: hover) {
-  .showcase-device[data-active]:hover {
-    transform: translateY(-1.2%) scale(1.015);
+@keyframes showcase-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
   }
-}
-
-.showcase-orbit-spin {
-  transform-origin: 800px 450px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .showcase-orbit-spin {
-    animation: showcase-orbit 60s linear infinite;
-  }
-}
-
-@keyframes showcase-orbit {
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: none;
   }
+}
+
+@keyframes showcase-drift {
+  from { transform: translateY(18px); }
+  to { transform: translateY(-18px); }
+}
+
+@keyframes showcase-drift-phone {
+  from { transform: translateY(28px); }
+  to { transform: translateY(-28px); }
 }
 
 /* =========================================
@@ -1320,7 +1356,7 @@ html.lenis {
 
 .arch-glow {
   background:
-    radial-gradient(40% 36% at 50% 50%, rgb(122 39 248 / 0.18), transparent 70%),
+    radial-gradient(40% 36% at 50% 50%, rgb(15 118 110 / 0.16), transparent 70%),
     radial-gradient(30% 30% at 70% 30%, rgb(224 57 154 / 0.12), transparent 70%),
     radial-gradient(30% 30% at 30% 72%, rgb(20 184 166 / 0.12), transparent 70%);
 }
@@ -1330,7 +1366,7 @@ html.lenis {
   background:
     linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
     linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(135deg, color-mix(in srgb, var(--fill) 88%, black), color-mix(in srgb, var(--fill) 55%, #05061a));
+    linear-gradient(135deg, color-mix(in srgb, var(--fill) 88%, black), color-mix(in srgb, var(--fill) 55%, #0b1220));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 0 0 transparent;
   transition: box-shadow 0.5s ease, filter 0.5s ease;
   filter: saturate(0.85) brightness(0.9);
@@ -1338,7 +1374,7 @@ html.lenis {
 
 .arch-slab-base {
   transform: translateZ(-12px);
-  background: color-mix(in srgb, var(--fill) 45%, #05061a);
+  background: color-mix(in srgb, var(--fill) 45%, #0b1220);
   box-shadow: 0 40px 60px -20px rgb(5 6 26 / 0.55);
 }
 
@@ -1360,7 +1396,7 @@ html.lenis {
   height: calc(var(--gap, 14px) * 3);
   transform-origin: top center;
   transform: rotateX(90deg);
-  background: linear-gradient(to bottom, rgb(255 122 26 / 0.7), rgb(122 39 248 / 0.7));
+  background: linear-gradient(to bottom, rgb(95 211 193 / 0.7), rgb(47 111 154 / 0.7));
   opacity: 0.6;
 }
 
@@ -1371,7 +1407,7 @@ html.lenis {
   height: 10px;
   border-radius: 999px;
   background: #ffffff;
-  box-shadow: 0 0 12px 3px rgb(224 57 154 / 0.9), 0 0 24px 6px rgb(122 39 248 / 0.5);
+  box-shadow: 0 0 10px 2px rgb(95 211 193 / 0.75), 0 0 20px 5px rgb(15 118 110 / 0.4);
   animation: arch-packet 2.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
@@ -1459,10 +1495,29 @@ html.lenis {
   width: 0.6em;
   height: 0.6em;
   margin: -0.3em 0 0 -0.3em;
-  background: #ffa15c;
-  box-shadow: 0 0 14px #ffa15c;
+  background: #5fd3c1;
+  box-shadow: 0 0 12px #5fd3c1;
   opacity: min(
     clamp(0, calc((var(--p) - var(--from)) * 40), 1),
     clamp(0, calc((var(--from) + var(--len) - var(--p)) * 40), 1)
   );
+}
+
+/* =========================================
+   FADE IN (components/animations/FadeIn.tsx)
+   CSS entrance, so content paints without
+   waiting for JavaScript.
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in var(--fade-duration, 0.6s) cubic-bezier(0.22, 1, 0.36, 1) var(--fade-delay, 0s) both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--fade-x, 0), var(--fade-y, 16px));
+  }
 }

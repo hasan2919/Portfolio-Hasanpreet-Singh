@@ -51,7 +51,7 @@ export function PageHeader({
         />
         <div
           aria-hidden="true"
-          className="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(200_240_49/0.18),transparent)]"
+          className="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,rgb(15_118_110/0.14),transparent)]"
         />
 
         <FadeIn className="flex max-w-4xl flex-col gap-5">

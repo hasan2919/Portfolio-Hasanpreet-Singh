@@ -29,7 +29,7 @@ const span = (from: number, length: number) => ({ "--from": from, "--len": lengt
 function Command({ children, start = 0 }: { children: ReactNode; start?: number }) {
   return (
     <p className="crt-type" style={at(start)}>
-      <span className="text-[#ffa15c]">{TERMINAL_PROMPT}</span> {children}
+      <span className="text-[#86e0d2]">{TERMINAL_PROMPT}</span> {children}
     </p>
   );
 }

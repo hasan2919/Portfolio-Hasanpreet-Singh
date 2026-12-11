@@ -12,16 +12,15 @@ import { ArchitectureStack3D } from "@/components/home/ArchitectureStack3D";
 import { CRT_CHAPTERS, CrtSession } from "@/components/home/CrtSession";
 import { HomeStage } from "@/components/home/HomeStage";
 import { PixelStatement } from "@/components/home/PixelStatement";
-import { ProjectShowcase3D } from "@/components/home/showcase/ProjectShowcase3D";
+import { ProjectShowcase } from "@/components/projects/showcase/ProjectShowcase";
 import { Split3D } from "@/components/sections/HeroMotion";
 import { ButtonLink } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
-import { contactConfig, layoutConfig } from "@/config/site";
+import { contactConfig } from "@/config/site";
 import { academicStatus, education } from "@/data/education";
 import { experiences } from "@/data/experience";
 import { navigationCTA } from "@/data/navigation";
 import { githubProfile, personalInfo } from "@/data/personal";
-import { getFeaturedProjects } from "@/data/projects";
 import { services } from "@/data/services";
 import { primarySkills } from "@/data/skills";
 
@@ -177,8 +176,7 @@ function ScreenPanel() {
 ========================================= */
 
 function CaseStudies() {
-  const projects = getFeaturedProjects().slice(0, layoutConfig.featuredProjectLimit);
-  return projects.length > 0 ? <ProjectShowcase3D projects={projects} /> : null;
+  return <ProjectShowcase headingId="home-projects-heading" />;
 }
 
 /* =========================================

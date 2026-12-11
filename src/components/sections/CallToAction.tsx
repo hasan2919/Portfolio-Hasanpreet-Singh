@@ -50,7 +50,7 @@ export function CallToAction({
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               {eyebrow ? (
-                <p className="eyebrow mb-4 text-[#cbb8ff]">
+                <p className="eyebrow mb-4 text-[#86e0d2]">
                   {eyebrow}
                 </p>
               ) : null}

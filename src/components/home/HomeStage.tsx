@@ -360,7 +360,7 @@ export function HomeStage({ masthead, footer, panel }: HomeStageProps) {
             data-crt-fade=""
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 z-[3] bg-[#07040f] static-layout:hidden"
+            className="pointer-events-none absolute inset-0 z-[3] bg-[#070c16] static-layout:hidden"
           />
         </div>
       </div>

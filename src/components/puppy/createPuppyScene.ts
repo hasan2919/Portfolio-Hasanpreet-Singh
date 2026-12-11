@@ -76,13 +76,16 @@ const COLORS = {
   eye: "#1a1214",
   tongue: "#ff7d8f",
   cheek: "#ffb3a7",
-  collar: "#ff7a1a",
+  collar: "#0f9488",
   tag: "#ffd24d",
 };
 
 export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOptions): PuppyScene {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // Reading shader logs forces the driver to finish each compile
+  // synchronously (~1 s on load). Keep it for development only.
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -93,12 +96,12 @@ export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOption
   camera.position.set(0, 2.3, 9.6);
   camera.lookAt(0, 1.6, 0);
 
-  scene.add(new HemisphereLight("#fff4ea", "#b9a6e8", 1.6));
+  scene.add(new HemisphereLight("#fff4ea", "#a9bccf", 1.6));
   scene.add(new AmbientLight("#ffffff", 0.25));
   const key = new DirectionalLight("#ffffff", 2.2);
   key.position.set(3, 6, 5);
   scene.add(key);
-  const rim = new DirectionalLight("#b69bff", 1.4);
+  const rim = new DirectionalLight("#9fc9e8", 1.4);
   rim.position.set(-4, 3, -4);
   scene.add(rim);
 
@@ -139,7 +142,7 @@ export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOption
   // Viewer mode: a grid floor to read the model against.
   let grid: GridHelper | null = null;
   if (viewer) {
-    grid = new GridHelper(14, 28, "#ff8a33", "#6b5aa6");
+    grid = new GridHelper(14, 28, "#5fd3c1", "#3d5a80");
     const gridMats = Array.isArray(grid.material) ? grid.material : [grid.material];
     gridMats.forEach((m) => {
       m.transparent = true;
@@ -156,8 +159,8 @@ export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOption
   const sctx = shadowCanvas.getContext("2d");
   if (sctx) {
     const gradient = sctx.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gradient.addColorStop(0, "rgba(40,20,80,0.38)");
-    gradient.addColorStop(1, "rgba(40,20,80,0)");
+    gradient.addColorStop(0, "rgba(15,27,45,0.34)");
+    gradient.addColorStop(1, "rgba(15,27,45,0)");
     sctx.fillStyle = gradient;
     sctx.fillRect(0, 0, 128, 128);
   }
@@ -283,7 +286,21 @@ export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOption
   let yawVelocity = 0;
   let idle = 0;
 
-  const render = () => renderer.render(scene, camera);
+  // Compile shaders off the main thread (KHR_parallel_shader_compile)
+  // before the first frame, so showing the puppy never stalls the page.
+  let compiled = false;
+  let disposed = false;
+  renderer
+    .compileAsync(scene, camera)
+    .catch(() => undefined)
+    .then(() => {
+      compiled = true;
+      if (!disposed) renderer.render(scene, camera);
+    });
+
+  const render = () => {
+    if (compiled) renderer.render(scene, camera);
+  };
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
@@ -423,6 +440,7 @@ export function createPuppyScene(canvas: HTMLCanvasElement, options: PuppyOption
       cancelAnimationFrame(frame);
     },
     dispose() {
+      disposed = true;
       running = false;
       cancelAnimationFrame(frame);
       controls?.dispose();
