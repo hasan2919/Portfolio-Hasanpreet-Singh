@@ -1,0 +1,1468 @@
+@import "tailwindcss";
+
+/* =========================================
+   DARK MODE VARIANT
+   next-themes adds the "dark" class to <html>.
+========================================= */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   NO-JS AND STATIC-LAYOUT VARIANTS
+   <html> starts with "no-js"; an inline script
+   removes it before first paint. static-layout
+   applies the unpinned, readable homepage layout
+   for reduced-motion users and when JavaScript
+   is unavailable.
+========================================= */
+
+@custom-variant no-js (&:where(.no-js, .no-js *));
+
+@custom-variant static-layout {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+
+  &:where(.no-js, .no-js *) {
+    @slot;
+  }
+}
+
+/* =========================================
+   DESIGN TOKENS — LIGHT THEME (DEFAULT)
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --background: #f6f2ff;
+  --surface: #fdfcff;
+  --surface-elevated: #efe8ff;
+
+  /* Text */
+  --foreground: #05010e;
+  --muted: #57536a;
+
+  /* Brand */
+  --primary: #05010e;
+  --primary-hover: #221a33;
+  --primary-foreground: #fdfcff;
+  --secondary: #7a27f8;
+  --secondary-hover: #6514e6;
+  --secondary-foreground: #ffffff;
+  --secondary-strong: #7a27f8;
+
+  /* Lines and focus */
+  --border: #e2d9f5;
+  --input-border: #8c86a0; /* >= 3:1 on all light surfaces (WCAG 1.4.11) */
+  --ring: #7a27f8;
+
+  /* Status: solid background, text on solid, soft background, text on soft */
+  --success: #15803d;
+  --success-foreground: #ffffff;
+  --success-soft: #dcfce7;
+  --success-text: #166534;
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fef3c7;
+  --warning-text: #92400e;
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+  --danger-soft: #fee2e2;
+  --danger-text: #b91c1c;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #2a2c33 0%, #121317 100%);
+  --gradient-text: linear-gradient(120deg, #6d28d9 0%, #be185d 55%, #c2410c 100%);
+  --gradient-subtle: radial-gradient(
+    ellipse at top,
+    rgb(122 39 248 / 0.08),
+    transparent 60%
+  );
+
+  /* Shadows */
+  --shadow-color: 15 23 42;
+  --elevation-card: 0 1px 2px rgb(var(--shadow-color) / 0.05),
+    0 1px 3px rgb(var(--shadow-color) / 0.06);
+  --elevation-raised: 0 4px 6px -1px rgb(var(--shadow-color) / 0.07),
+    0 12px 24px -6px rgb(var(--shadow-color) / 0.1);
+  --elevation-glow: 0 0 0 1px rgb(122 39 248 / 0.12),
+    0 10px 30px -12px rgb(122 39 248 / 0.35);
+
+  /* Scrollbar and patterns */
+  --scrollbar-thumb: #d6c8f2;
+  --scrollbar-track: transparent;
+  --pattern-color: rgb(5 1 14 / 0.05);
+
+  --spot: 122 39 248;
+  --accent: #7a27f8;
+  --accent-soft: rgb(122 39 248 / 0.12);
+  --accent-fill: #7a27f8;
+  /* Violet fill for primary actions; white text >= 4.5:1. */
+  --gradient-metal: linear-gradient(120deg, #7a27f8 0%, #a52fc4 48%, #c94009 100%);
+
+  /* Orange: second accent, paired with violet.
+     --orange is for fills and glows; --orange-text
+     is the text-safe shade (5.2:1 on light surfaces). */
+  --orange: #ff7a1a;
+  --orange-text: #c2410c;
+  --orange-soft: rgb(255 122 26 / 0.14);
+
+  /* Multi-colour palette. --tone-* are text-safe
+     (>= 4.5:1 on light surfaces); fills use the same hue. */
+  --tone-violet: #6d28d9;
+  --tone-pink: #be185d;
+  --tone-orange: #c2410c;
+  --tone-teal: #0f766e;
+  --tone-sky: #0369a1;
+  --tone-lime: #4d7c0f;
+  --gradient-spectrum: linear-gradient(90deg, #7a27f8, #e0399a, #ff7a1a, #14b8a6, #0ea5e9, #7a27f8);
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-padding: 20px;
+  --section-spacing: 64px;
+  --navbar-height: 76px;
+
+  /* Radius */
+  --radius-control-size: 10px;
+  --radius-card-size: 24px;
+  --radius-panel-size: 32px;
+
+}
+
+/* =========================================
+   DESIGN TOKENS — DARK THEME
+========================================= */
+
+.dark {
+  color-scheme: dark;
+
+  /* Deep violet counterpart of the lavender light theme. */
+  --background: #0d0a17;
+  --surface: #151121;
+  --surface-elevated: #1d1830;
+
+  --foreground: #f4f1fb; /* 15.4:1 */
+  --muted: #a8a1be; /* 6.9:1 */
+
+  --primary: #f4f1fb;
+  --primary-hover: #ddd6ef;
+  --primary-foreground: #0d0a17;
+
+  /* Light violet for text on dark surfaces (7.4:1+). */
+  --secondary: #b69bff;
+  --secondary-hover: #cbb8ff;
+  --secondary-foreground: #0d0a17;
+  --secondary-strong: #9b6bff;
+
+  --border: #2a2440;
+  --input-border: #736c92; /* >= 3:1 on all dark surfaces (WCAG 1.4.11) */
+  --ring: #b69bff;
+
+  --success: #22c55e;
+  --success-foreground: #080d19;
+  --success-soft: rgb(34 197 94 / 0.14);
+  --success-text: #4ade80;
+  --warning: #f59e0b;
+  --warning-foreground: #080d19;
+  --warning-soft: rgb(245 158 11 / 0.14);
+  --warning-text: #fbbf24;
+  --danger: #f87171;
+  --danger-foreground: #080d19;
+  --danger-soft: rgb(248 113 113 / 0.14);
+  --danger-text: #fca5a5;
+
+  --gradient-primary: linear-gradient(135deg, #9b6bff 0%, #f6b8c8 100%);
+  --gradient-text: linear-gradient(120deg, #c4b5fd 0%, #f9a8d4 50%, #fdba74 100%);
+  --gradient-subtle: radial-gradient(
+    ellipse at top,
+    rgb(155 107 255 / 0.14),
+    transparent 60%
+  );
+
+  --shadow-color: 5 3 14;
+  --elevation-card: 0 1px 2px rgb(var(--shadow-color) / 0.4),
+    0 1px 3px rgb(var(--shadow-color) / 0.3);
+  --elevation-raised: 0 4px 6px -1px rgb(var(--shadow-color) / 0.45),
+    0 16px 32px -8px rgb(var(--shadow-color) / 0.55);
+  --elevation-glow: 0 0 0 1px rgb(182 155 255 / 0.2),
+    0 12px 40px -14px rgb(155 107 255 / 0.45);
+
+  --scrollbar-thumb: #2f2848;
+  --pattern-color: rgb(244 241 251 / 0.05);
+  --spot: 155 107 255;
+  --accent: #b69bff;
+  --accent-soft: rgb(182 155 255 / 0.14);
+  --orange: #ff8a33;
+  --orange-text: #ffa15c; /* 8.6:1 on the dark background */
+  --orange-soft: rgb(255 138 51 / 0.16);
+  --tone-violet: #c4b5fd;
+  --tone-pink: #f9a8d4;
+  --tone-orange: #fdba74;
+  --tone-teal: #5eead4;
+  --tone-sky: #7dd3fc;
+  --tone-lime: #bef264;
+}
+
+/* =========================================
+   NO-JAVASCRIPT FALLBACK
+   next-themes always sets "light" or "dark" on <html>.
+   Without JavaScript, follow the system preference.
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    color-scheme: dark;
+
+    --background: #0d0a17;
+    --surface: #151121;
+    --surface-elevated: #1d1830;
+    --foreground: #f4f1fb;
+    --muted: #a8a1be;
+    --primary: #f4f1fb;
+    --primary-hover: #ddd6ef;
+    --primary-foreground: #0d0a17;
+    --secondary: #b69bff;
+    --secondary-hover: #cbb8ff;
+    --secondary-foreground: #0d0a17;
+    --secondary-strong: #9b6bff;
+    --border: #2a2440;
+    --input-border: #736c92;
+    --ring: #b69bff;
+    --success: #22c55e;
+    --success-foreground: #080d19;
+    --success-soft: rgb(34 197 94 / 0.14);
+    --success-text: #4ade80;
+    --warning: #f59e0b;
+    --warning-foreground: #080d19;
+    --warning-soft: rgb(245 158 11 / 0.14);
+    --warning-text: #fbbf24;
+    --danger: #f87171;
+    --danger-foreground: #080d19;
+    --danger-soft: rgb(248 113 113 / 0.14);
+    --danger-text: #fca5a5;
+    --gradient-primary: linear-gradient(135deg, #9b6bff 0%, #f6b8c8 100%);
+    --gradient-text: linear-gradient(120deg, #c4b5fd 0%, #f9a8d4 50%, #fdba74 100%);
+    --gradient-subtle: radial-gradient(
+      ellipse at top,
+      rgb(155 107 255 / 0.14),
+      transparent 60%
+    );
+    --shadow-color: 5 3 14;
+    --scrollbar-thumb: #2f2848;
+    --pattern-color: rgb(244 241 251 / 0.05);
+    --spot: 155 107 255;
+    --accent: #b69bff;
+    --accent-soft: rgb(182 155 255 / 0.14);
+    --tone-violet: #c4b5fd;
+    --tone-pink: #f9a8d4;
+    --tone-orange: #fdba74;
+    --tone-teal: #5eead4;
+    --tone-sky: #7dd3fc;
+    --tone-lime: #bef264;
+  }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT TOKENS
+   Breakpoints match layoutConfig (768px, 1024px).
+========================================= */
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 32px;
+    --section-spacing: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-padding: 48px;
+    --section-spacing: 112px;
+  }
+}
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
+
+@theme inline {
+  /* Semantic colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input-border: var(--input-border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-orange: var(--orange);
+  --color-orange-text: var(--orange-text);
+  --color-orange-soft: var(--orange-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-text: var(--danger-text);
+
+  /* Typography. The root layout may later provide
+     --font-brand-sans / --font-brand-mono via next/font. */
+  --font-sans: var(
+    --font-brand-sans,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans",
+    sans-serif
+  );
+  --font-pixel: var(--font-brand-pixel, ui-monospace, monospace);
+  --font-serif: var(
+    --font-brand-serif,
+    ui-serif,
+    Georgia,
+    serif
+  );
+  --font-display: var(
+    --font-brand-display,
+    var(--font-brand-sans, ui-sans-serif),
+    system-ui,
+    sans-serif
+  );
+  --font-mono: var(
+    --font-brand-mono,
+    ui-monospace,
+    SFMono-Regular,
+    "SF Mono",
+    Menlo,
+    Consolas,
+    "Liberation Mono",
+    monospace
+  );
+
+  /* Radius */
+  --radius-control: var(--radius-control-size);
+  --radius-card: var(--radius-card-size);
+  --radius-panel: var(--radius-panel-size);
+
+  /* Shadows */
+  --shadow-card: var(--elevation-card);
+  --shadow-elevated: var(--elevation-raised);
+  --shadow-glow: var(--elevation-glow);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gradient background utilities */
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-subtle {
+  background-image: var(--gradient-subtle);
+}
+
+@theme {
+  /* Opt-in animations. Nothing animates by default. */
+  --animate-fade-in: fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+@layer base {
+  html {
+    background-color: var(--background);
+    accent-color: var(--primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.75rem);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  h3 {
+    font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  h5,
+  h6 {
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  p + p {
+    margin-top: 1em;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 28%, transparent);
+    color: var(--foreground);
+  }
+
+  /* Anchored sections stay visible below the fixed navbar. */
+  [id] {
+    scroll-margin-top: calc(var(--navbar-height) + 16px);
+  }
+
+  /* Form elements inherit theme colors without
+     enforcing a component design. */
+  input,
+  textarea,
+  select {
+    color: inherit;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled,
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* =========================================
+   SMOOTH SCROLLING (MOTION ALLOWED ONLY)
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* =========================================
+   REUSABLE COMPONENT CLASSES
+   Defined in the components layer so Tailwind
+   utilities can override them.
+========================================= */
+
+@layer components {
+  .portfolio-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  .section-padding {
+    padding-block: var(--section-spacing);
+  }
+
+  .section-heading {
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.1rem + 2.9vw, 3.75rem);
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .section-description {
+    max-width: 42rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .gradient-text {
+    background-image: var(--gradient-text);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      var(--gradient-primary) border-box;
+  }
+
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card-size);
+    box-shadow: var(--elevation-card);
+  }
+
+  /* Bento tile: the core surface of the dashboard UI. */
+  .tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel-size);
+    box-shadow: var(--elevation-card);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .tile:hover {
+    border-color: color-mix(in srgb, var(--foreground) 18%, var(--border));
+  }
+
+  /* Small mono label at the top of a tile. */
+  .tile-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .glass-surface {
+    background-color: color-mix(in srgb, var(--surface) 80%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-surface {
+      background-color: var(--surface);
+    }
+  }
+
+  .grid-background {
+    background-image:
+      linear-gradient(to right, var(--pattern-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--pattern-color) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .dot-background {
+    background-image: radial-gradient(
+      var(--pattern-color) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--surface-elevated) 0%,
+      var(--surface) 50%,
+      var(--surface-elevated) 100%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+
+  /* Display headline used by the hero. */
+  .display-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 0.9rem + 4.4vw, 5.25rem);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+
+  /* Accent words inside headlines: thin weight in the
+     accent colour, contrasting with the heavy headline. */
+  .heading-strong,
+  .serif-accent {
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: var(--orange-text);
+    -webkit-text-fill-color: var(--orange-text);
+    background: none;
+  }
+
+  /* Signature violet-to-orange fill used by primary actions.
+     Always paired with white text (5.0:1 or more at every stop). */
+  .metal-fill {
+    background-image: var(--gradient-metal);
+    background-size: 100% 100%;
+    color: #ffffff;
+    box-shadow: 0 10px 28px -14px rgb(216 70 13 / 0.6), 0 6px 20px -12px rgb(122 39 248 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transition: box-shadow 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+  }
+
+  .metal-fill:hover {
+    filter: brightness(0.94);
+    box-shadow: 0 16px 34px -14px rgb(216 70 13 / 0.7), 0 8px 24px -12px rgb(122 39 248 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+
+  /* =========================================
+     MULTI-COLOUR TONES
+     .tone-cycle gives each child its own hue
+     (6-step cycle); .tone-chip and .tone-text
+     read it. Text uses the text-safe --tone-*.
+  ========================================= */
+  .tone-cycle > :nth-child(6n + 1) { --tone: var(--tone-violet); }
+  .tone-cycle > :nth-child(6n + 2) { --tone: var(--tone-pink); }
+  .tone-cycle > :nth-child(6n + 3) { --tone: var(--tone-teal); }
+  .tone-cycle > :nth-child(6n + 4) { --tone: var(--tone-orange); }
+  .tone-cycle > :nth-child(6n + 5) { --tone: var(--tone-sky); }
+  .tone-cycle > :nth-child(6n + 6) { --tone: var(--tone-lime); }
+
+  .tone-chip {
+    color: var(--tone, var(--accent));
+    border-color: color-mix(in srgb, var(--tone, var(--accent)) 35%, transparent);
+    background-color: color-mix(in srgb, var(--tone, var(--accent)) 10%, transparent);
+  }
+
+  .tone-text {
+    color: var(--tone, var(--accent));
+  }
+
+  /* The showcase is always dark: use the light tints there. */
+  .project-showcase {
+    --tone-violet: #c4b5fd;
+    --tone-pink: #f9a8d4;
+    --tone-orange: #fdba74;
+    --tone-teal: #5eead4;
+    --tone-sky: #7dd3fc;
+    --tone-lime: #bef264;
+  }
+
+  /* Thin multi-colour line, e.g. under the navbar. */
+  .spectrum-line {
+    height: 2px;
+    background-image: var(--gradient-spectrum);
+    background-size: 200% 100%;
+    animation: spectrum-shift 12s linear infinite;
+  }
+
+  @keyframes spectrum-shift {
+    to { background-position: 200% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spectrum-line { animation: none; }
+  }
+
+  /* Small uppercase label with a leading dot. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: conic-gradient(#7a27f8, #e0399a, #ff7a1a, #14b8a6, #0ea5e9, #7a27f8);
+  }
+
+  /* Bordered pill used for chips and tags. */
+  .pill-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    background-color: color-mix(in srgb, var(--surface) 60%, transparent);
+  }
+
+  /* Soft spotlight background used behind dark sections. */
+  .spotlight {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgb(var(--spot) / 0.18), transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 30%, rgb(var(--spot) / 0.1), transparent 70%);
+  }
+
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-track-reverse {
+    animation: marquee 70s linear infinite reverse;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Homepage wordmark: Unbounded ExtraBold, falling back to the display face. */
+  .wordmark {
+    font-family: var(--font-brand-wordmark, var(--font-display));
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #89fc00;
+  }
+
+  /* Name colour #89fc00 per letter (each letter is animated on its own,
+     so a single gradient on the heading would not reach them).
+     Same colour in light and dark mode (user choice).
+     Kept as per-letter vars so a gradient can return later. */
+  .wordmark-letter {
+    --name-top: #89fc00;
+    --name-bottom: #89fc00;
+    background-image: linear-gradient(180deg, var(--name-top) 10%, var(--name-bottom) 95%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dark .wordmark-letter {
+    --name-top: #89fc00;
+    --name-bottom: #89fc00;
+  }
+
+  /* Always-light area: keeps the light-theme colours in dark mode too
+     (used by the homepage statement, which dissolves to a light page). */
+  .light-scope {
+    color-scheme: light;
+    --background: #f6f2ff;
+    --surface: #fdfcff;
+    --surface-elevated: #efe8ff;
+    --foreground: #05010e;
+    --muted: #57536a;
+    --secondary: #7a27f8;
+    --border: #e2d9f5;
+  }
+
+  /* Editorial statement: thin condensed serif. */
+  .statement {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  /* Tiny uppercase editorial label. */
+  .micro-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  /* Floats a child above a Tilt3D surface. */
+  .depth-layer {
+    transform: translateZ(var(--depth, 40px));
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 16px;
+    border-radius: var(--radius-control-size);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--elevation-raised);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   Minimizes animations and transitions for users
+   who prefer reduced motion. This does not add any
+   transitions; it only shortens existing ones.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================
+   PRINT STYLES
+   Always print with light colors on white paper,
+   whatever theme is active on screen.
+========================================= */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  :root,
+  .dark {
+    color-scheme: light;
+    --tone-violet: #6d28d9;
+    --tone-pink: #be185d;
+    --tone-orange: #c2410c;
+    --tone-teal: #0f766e;
+    --tone-sky: #0369a1;
+    --tone-lime: #4d7c0f;
+    --background: #ffffff;
+    --surface: #ffffff;
+    --surface-elevated: #f1f5f9;
+    --foreground: #121317;
+    --muted: #555863;
+    --primary: #05010e;
+    --primary-hover: #05010e;
+    --secondary: #7a27f8;
+    --accent: #4a6400;
+    --border: #cbd5e1;
+    --success-text: #166534;
+    --elevation-card: none;
+    --elevation-raised: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a;
+    font-size: 10.5pt;
+  }
+
+  .skip-link,
+  noscript {
+    display: none !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .resume-section {
+    break-inside: auto;
+  }
+
+  .resume-section h2,
+  .resume-section h3 {
+    break-after: avoid;
+  }
+
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* =========================================
+   SMOOTH SCROLL (LENIS)
+   Lenis animates scrolling itself, so the CSS
+   smooth scroll must be off while it runs.
+========================================= */
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* =========================================
+   CUSTOM CURSOR
+   Enabled by CustomCursor.tsx on fine pointers
+   only (adds .has-custom-cursor to <html>).
+========================================= */
+
+.custom-cursor {
+  display: none;
+}
+
+.has-custom-cursor .custom-cursor {
+  display: block;
+}
+
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none;
+}
+
+/* Text fields keep the native text cursor. */
+.has-custom-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),
+.has-custom-cursor textarea,
+.has-custom-cursor [contenteditable="true"] {
+  cursor: text;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 999px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot[data-state="link"] {
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.cursor-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  border-radius: 999px;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--orange) 6%, transparent);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--orange) 70%, transparent),
+    inset 0 8px 18px -10px rgb(255 255 255 / 0.5),
+    0 10px 30px -14px rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(3px) saturate(160%);
+  backdrop-filter: blur(3px) saturate(160%);
+}
+
+/* Liquid refraction where SVG backdrop filters work. */
+@supports (backdrop-filter: url(#cursor-liquid)) {
+  .cursor-ring {
+    backdrop-filter: url(#cursor-liquid) saturate(150%);
+  }
+}
+
+.cursor-ring svg {
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-ring[data-state="link"] svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   MONITOR SCREEN → PAGE (homepage stage)
+   --power: 0 = old CRT monitor screen (dark,
+   phosphor glow, scanlines, vignette),
+   1 = the normal page section. HomeStage sets
+   it while scrolling; CSS defaults to the page.
+========================================= */
+
+.crt-host {
+  --page-surface: var(--surface);
+  --page-foreground: var(--foreground);
+  --page-muted: var(--muted);
+  --page-border: var(--border);
+}
+
+.crt-screen {
+  --power: 1;
+  --crt: calc(1 - var(--power));
+  /* Text switches from phosphor green to page colours as the
+     light page opens (power 0.45 to 0.6), never murky grey. */
+  --text-crt: clamp(0, calc((0.6 - var(--power)) * 6.67), 1);
+  --foreground: color-mix(in srgb, #c7ffef calc(var(--text-crt) * 100%), var(--page-foreground));
+  --muted: color-mix(in srgb, #86dcc4 calc(var(--text-crt) * 100%), var(--page-muted));
+  --border: color-mix(in srgb, #2c5e50 calc(var(--text-crt) * 100%), var(--page-border));
+  background-color: #120e24;
+  color: var(--foreground);
+  text-shadow: 0 0 calc(var(--text-crt) * 12px) rgb(124 240 168 / calc(var(--text-crt) * 0.6));
+  isolation: isolate;
+}
+
+/* Static layout (reduced motion or no JavaScript): the screen
+   is a normal page panel, so it uses the page surface behind
+   the page-coloured text. */
+@media (prefers-reduced-motion: reduce) {
+  .crt-screen {
+    background-color: var(--page-surface);
+  }
+}
+
+.no-js .crt-screen {
+  background-color: var(--page-surface);
+}
+
+.crt-screen::before,
+.crt-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scanlines. */
+.crt-screen::before {
+  opacity: calc(var(--crt) * 0.55);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.38) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* While the projects reel plays, keep screenshots clear. */
+.crt-screen[data-reel-on]::before {
+  opacity: calc(var(--crt) * 0.12);
+}
+
+.crt-screen[data-reel-on]::after {
+  opacity: calc(var(--crt) * 0.45);
+}
+
+/* Curved-glass vignette and glare. */
+.crt-screen::after {
+  opacity: var(--crt);
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.6) 100%),
+    radial-gradient(ellipse 60% 40% at 30% 18%, rgb(255 255 255 / 0.07), transparent 70%);
+}
+
+/* =========================================
+   PAGE-TO-PAGE TRANSITION
+   Route changes (React <ViewTransition> in the
+   root layout): the old page recedes while the
+   new page wipes up over it.
+========================================= */
+
+::view-transition-old(.page-transition) {
+  animation: 420ms cubic-bezier(0.22, 1, 0.36, 1) both page-recede;
+}
+
+::view-transition-new(.page-transition) {
+  animation: 760ms cubic-bezier(0.22, 1, 0.36, 1) both page-wipe-in;
+}
+
+@keyframes page-recede {
+  to {
+    opacity: 0.35;
+    transform: scale(0.96);
+    filter: blur(3px);
+  }
+}
+
+@keyframes page-wipe-in {
+  from {
+    clip-path: inset(100% 0 0 0 round 40px 40px 0 0);
+    transform: translateY(6%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0 round 0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   PROJECT SHOWCASE 3D (home case studies)
+   Transforms are driven by ProjectShowcase3D.tsx.
+========================================= */
+
+.showcase-stage {
+  --u: min(1.48vw, 1.1svh);
+  perspective: 1100px;
+  perspective-origin: 50% 40%;
+}
+
+@media (min-width: 1024px) {
+  .showcase-stage {
+    --u: min(1.05vw, 1.38svh);
+    perspective: 1700px;
+  }
+}
+
+.device-reflect {
+  -webkit-box-reflect: below calc(var(--u) * 0.8)
+    linear-gradient(transparent 72%, rgb(255 255 255 / 0.13));
+  filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 3) rgb(0 0 0 / 0.45));
+}
+
+.showcase-device {
+  transition: transform 0.6s var(--ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (hover: hover) {
+  .showcase-device[data-active]:hover {
+    transform: translateY(-1.2%) scale(1.015);
+  }
+}
+
+.showcase-orbit-spin {
+  transform-origin: 800px 450px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-orbit-spin {
+    animation: showcase-orbit 60s linear infinite;
+  }
+}
+
+@keyframes showcase-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   ARCHITECTURE STACK 3D (home "How I build")
+========================================= */
+
+.arch-scene {
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+}
+
+.arch-glow {
+  background:
+    radial-gradient(40% 36% at 50% 50%, rgb(122 39 248 / 0.18), transparent 70%),
+    radial-gradient(30% 30% at 70% 30%, rgb(224 57 154 / 0.12), transparent 70%),
+    radial-gradient(30% 30% at 30% 72%, rgb(20 184 166 / 0.12), transparent 70%);
+}
+
+.arch-slab-top {
+  border: 1px solid color-mix(in srgb, var(--fill) 70%, white 10%);
+  background:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(135deg, color-mix(in srgb, var(--fill) 88%, black), color-mix(in srgb, var(--fill) 55%, #05061a));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 0 0 transparent;
+  transition: box-shadow 0.5s ease, filter 0.5s ease;
+  filter: saturate(0.85) brightness(0.9);
+}
+
+.arch-slab-base {
+  transform: translateZ(-12px);
+  background: color-mix(in srgb, var(--fill) 45%, #05061a);
+  box-shadow: 0 40px 60px -20px rgb(5 6 26 / 0.55);
+}
+
+.arch-slab[data-active] .arch-slab-top {
+  filter: saturate(1.1) brightness(1.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 0 46px -6px var(--fill);
+}
+
+.arch-led {
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px var(--fill);
+}
+
+/* Vertical wire through the stack (lies along Z). */
+.arch-wire {
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: calc(var(--gap, 14px) * 3);
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  background: linear-gradient(to bottom, rgb(255 122 26 / 0.7), rgb(122 39 248 / 0.7));
+  opacity: 0.6;
+}
+
+.arch-packet {
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 0 12px 3px rgb(224 57 154 / 0.9), 0 0 24px 6px rgb(122 39 248 / 0.5);
+  animation: arch-packet 2.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes arch-packet {
+  0% { transform: translateZ(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateZ(calc(var(--gap, 14px) * 3 + 6px)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-packet { animation: none; display: none; }
+}
+
+/* =========================================
+   CRT SESSION (monitor chapters)
+   HomeStage sets --p (0 → 1) on each chapter.
+   Lines use --at (when they appear); bars, wires
+   and packets use --from and --len. With no
+   scroll animation --p stays 1: all visible.
+========================================= */
+
+.crt-chapter {
+  --p: 1;
+}
+
+.crt-line {
+  --t: clamp(0, calc((var(--p) - var(--at, 0)) * 14), 1);
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 0.35em));
+}
+
+.crt-type {
+  --t: clamp(0, calc((var(--p) - var(--at, 0)) * 9), 1);
+  clip-path: inset(0 calc((1 - var(--t)) * 100%) 0 0);
+}
+
+.crt-bar {
+  position: relative;
+  display: block;
+}
+
+.crt-bar > span {
+  position: absolute;
+  inset: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(clamp(0, calc((var(--p) - var(--from)) / var(--len)), 1));
+}
+
+.crt-done {
+  opacity: clamp(0, calc((var(--p) - var(--from) - var(--len)) * 30), 1);
+}
+
+.crt-node {
+  --lit: clamp(0, calc((var(--p) - var(--from)) * 25), 1);
+  box-shadow:
+    0 0 calc(var(--lit) * 22px) rgb(124 240 168 / calc(var(--lit) * 0.45)),
+    inset 0 0 calc(var(--lit) * 14px) rgb(124 240 168 / calc(var(--lit) * 0.25));
+}
+
+.crt-wire {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
+  background-size: 12px 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crt-wire {
+    animation: crt-flow 0.7s linear infinite;
+  }
+}
+
+@keyframes crt-flow {
+  to {
+    background-position: 12px 0;
+  }
+}
+
+.crt-packet {
+  --go: clamp(0, calc((var(--p) - var(--from)) / var(--len)), 1);
+  position: absolute;
+  top: 50%;
+  left: calc(var(--go) * 100%);
+  width: 0.6em;
+  height: 0.6em;
+  margin: -0.3em 0 0 -0.3em;
+  background: #ffa15c;
+  box-shadow: 0 0 14px #ffa15c;
+  opacity: min(
+    clamp(0, calc((var(--p) - var(--from)) * 40), 1),
+    clamp(0, calc((var(--from) + var(--len) - var(--p)) * 40), 1)
+  );
+}
