@@ -3,7 +3,13 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { ChevronLeft, ChevronRight, Maximize2, X, type LucideIcon } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -57,8 +63,11 @@ export function ScreenshotGallery({
   }, []);
 
   const step = useCallback(
-    (delta: number) => setOpen((current) => (current === null ? current : (current + delta + count) % count)),
-    [count]
+    (delta: number) =>
+      setOpen((current) =>
+        current === null ? current : (current + delta + count) % count,
+      ),
+    [count],
   );
 
   // Lock page scroll while the viewer is open (the dialog itself is modal).
@@ -77,12 +86,35 @@ export function ScreenshotGallery({
   const hero = images[0];
   if (!hero) return null;
   // Keep each image's position in the full list, so the viewer pages through all of them.
-  const indexed = images.map((image, index) => ({ image, index })).slice(1);
+  const all = images.map((image, index) => ({ image, index }));
+  // Only phone screens (no landscape hero): show them all as one row of phones.
+  const phoneOnly = Boolean(hero.phone);
+  const indexed = all.slice(1);
   const wide = indexed.filter(({ image }) => !image.phone);
   const phones = indexed.filter(({ image }) => image.phone);
   const current = open === null ? null : images[open];
   const label = (image: GalleryImage, index: number) =>
     `Open screenshot ${index + 1} of ${count} full size: ${image.alt}`;
+
+  const phoneButton = (image: GalleryImage, index: number, sizes: string) => (
+    <button
+      type="button"
+      onClick={() => show(index)}
+      className="group block w-full cursor-zoom-in rounded-[1.35rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      aria-label={label(image, index)}
+    >
+      <span className="block rounded-[1.35rem] bg-[#0f1726] p-[4px] shadow-card ring-1 ring-black/5 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+        <span className="block overflow-hidden rounded-[1.1rem]">
+          <Shot image={image} sizes={sizes} />
+        </span>
+      </span>
+      {image.caption ? (
+        <span className="mt-2.5 block truncate text-center text-xs font-medium text-muted group-hover:text-foreground">
+          {image.caption}
+        </span>
+      ) : null}
+    </button>
+  );
 
   const heroButton = (
     <button
@@ -90,7 +122,9 @@ export function ScreenshotGallery({
       onClick={() => show(0)}
       className={cn(
         "group relative block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:outline-ring",
-        frame ? "focus-visible:-outline-offset-2" : "focus-visible:outline-offset-2"
+        frame
+          ? "focus-visible:-outline-offset-2"
+          : "focus-visible:outline-offset-2",
       )}
       aria-label={label(hero, 0)}
     >
@@ -101,69 +135,87 @@ export function ScreenshotGallery({
 
   return (
     <figure className="showcase-stage relative min-w-0">
-      {frame ? (
-        <BrowserFrame title={title}>{heroButton}</BrowserFrame>
-      ) : (
-        <div className="showcase-frame overflow-hidden rounded-2xl border border-border bg-surface shadow-elevated">{heroButton}</div>
-      )}
-
-      {wide.length > 0 ? (
-        <ul className={cn("mt-4 grid gap-2.5 sm:gap-3", columns)} aria-label={`More ${title} screenshots`}>
-          {wide.map(({ image, index }) => (
-            <li key={image.src}>
-              <button
-                type="button"
-                onClick={() => show(index)}
-                className={THUMB}
-                aria-label={label(image, index)}
-              >
-                <Shot image={image} sizes={thumbSizes} crop />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {phones.length > 0 ? (
-        <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,var(--surface)_0%,var(--surface-elevated)_100%)] shadow-card">
-          <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+      {phoneOnly ? (
+        <div className="rounded-panel border border-border bg-[radial-gradient(80%_70%_at_50%_100%,var(--accent-soft),transparent_70%),linear-gradient(180deg,var(--surface)_0%,var(--surface-elevated)_100%)] p-5 shadow-card sm:p-7">
+          <div className="mb-5 flex items-center justify-between gap-4">
             <p className="font-mono text-xs tracking-[0.14em] text-muted uppercase">
-              App screens <span className="text-accent-text">· {phones.length}</span>
+              App screens <span className="text-accent-text">· {count}</span>
             </p>
             <p aria-hidden="true" className="text-xs text-muted">
-              Scroll · click to enlarge
+              Click to enlarge
             </p>
           </div>
           <ul
-            className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pt-5 pb-4 [mask-image:linear-gradient(to_right,#000_88%,transparent)] [scrollbar-width:thin] sm:gap-5 sm:scroll-px-5 sm:px-5"
+            className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-5"
             aria-label={`${title} app screens`}
-            data-lenis-prevent
           >
-            {phones.map(({ image, index }) => (
-              <li key={image.src} className="w-[108px] shrink-0 snap-start sm:w-[124px]">
-                <button
-                  type="button"
-                  onClick={() => show(index)}
-                  className="group block w-full cursor-zoom-in rounded-[1.35rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                  aria-label={label(image, index)}
-                >
-                  <span className="block rounded-[1.35rem] bg-[#0f1726] p-[4px] shadow-card ring-1 ring-black/5 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                    <span className="block overflow-hidden rounded-[1.1rem]">
-                      <Shot image={image} sizes="124px" />
-                    </span>
-                  </span>
-                  {image.caption ? (
-                    <span className="mt-2.5 block truncate text-center text-xs font-medium text-muted group-hover:text-foreground">
-                      {image.caption}
-                    </span>
-                  ) : null}
-                </button>
+            {all.map(({ image, index }) => (
+              <li key={image.src}>
+                {phoneButton(image, index, "(min-width: 1024px) 160px, 45vw")}
               </li>
             ))}
-            <li aria-hidden="true" className="w-6 shrink-0" />
           </ul>
         </div>
-      ) : null}
+      ) : (
+        <>
+          {frame ? (
+            <BrowserFrame title={title}>{heroButton}</BrowserFrame>
+          ) : (
+            <div className="showcase-frame overflow-hidden rounded-2xl border border-border bg-surface shadow-elevated">
+              {heroButton}
+            </div>
+          )}
+
+          {wide.length > 0 ? (
+            <ul
+              className={cn("mt-4 grid gap-2.5 sm:gap-3", columns)}
+              aria-label={`More ${title} screenshots`}
+            >
+              {wide.map(({ image, index }) => (
+                <li key={image.src}>
+                  <button
+                    type="button"
+                    onClick={() => show(index)}
+                    className={THUMB}
+                    aria-label={label(image, index)}
+                  >
+                    <Shot image={image} sizes={thumbSizes} crop />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          {phones.length > 0 ? (
+            <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(180deg,var(--surface)_0%,var(--surface-elevated)_100%)] shadow-card">
+              <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 sm:px-5">
+                <p className="font-mono text-xs tracking-[0.14em] text-muted uppercase">
+                  App screens{" "}
+                  <span className="text-accent-text">· {phones.length}</span>
+                </p>
+                <p aria-hidden="true" className="text-xs text-muted">
+                  Scroll · click to enlarge
+                </p>
+              </div>
+              <ul
+                className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pt-5 pb-4 [mask-image:linear-gradient(to_right,#000_88%,transparent)] [scrollbar-width:thin] sm:gap-5 sm:scroll-px-5 sm:px-5"
+                aria-label={`${title} app screens`}
+                data-lenis-prevent
+              >
+                {phones.map(({ image, index }) => (
+                  <li
+                    key={image.src}
+                    className="w-[108px] shrink-0 snap-start sm:w-[124px]"
+                  >
+                    {phoneButton(image, index, "124px")}
+                  </li>
+                ))}
+                <li aria-hidden="true" className="w-6 shrink-0" />
+              </ul>
+            </div>
+          ) : null}
+        </>
+      )}
 
       <dialog
         ref={dialogRef}
@@ -189,7 +241,10 @@ export function ScreenshotGallery({
           <div className="pointer-events-none flex h-full flex-col">
             <div className="pointer-events-auto flex items-center justify-between gap-4 px-4 pt-4 sm:px-6">
               <p className="min-w-0 truncate text-sm text-white/80">
-                <span className="mr-3 font-mono text-xs tracking-[0.14em] text-[#6fdccb] uppercase" aria-live="polite">
+                <span
+                  className="mr-3 font-mono text-xs tracking-[0.14em] text-[#6fdccb] uppercase"
+                  aria-live="polite"
+                >
                   {open! + 1} / {count}
                 </span>
                 {current.alt}
@@ -221,8 +276,16 @@ export function ScreenshotGallery({
 
             {count > 1 ? (
               <div className="pointer-events-auto flex items-center justify-center gap-3 pb-5 sm:pointer-events-none sm:absolute sm:inset-x-4 sm:top-1/2 sm:-translate-y-1/2 sm:justify-between sm:pb-0">
-                <NavButton label="Previous screenshot" icon={ChevronLeft} onClick={() => step(-1)} />
-                <NavButton label="Next screenshot" icon={ChevronRight} onClick={() => step(1)} />
+                <NavButton
+                  label="Previous screenshot"
+                  icon={ChevronLeft}
+                  onClick={() => step(-1)}
+                />
+                <NavButton
+                  label="Next screenshot"
+                  icon={ChevronRight}
+                  onClick={() => step(1)}
+                />
               </div>
             ) : null}
           </div>
@@ -235,7 +298,15 @@ export function ScreenshotGallery({
 const THUMB =
   "group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-surface shadow-card transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
-function NavButton({ label, icon: IconGlyph, onClick }: { label: string; icon: LucideIcon; onClick: () => void }) {
+function NavButton({
+  label,
+  icon: IconGlyph,
+  onClick,
+}: {
+  label: string;
+  icon: LucideIcon;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
@@ -273,7 +344,10 @@ function Shot({
 }) {
   const [w, h] = image.size;
   return (
-    <div className="relative w-full bg-surface-elevated" style={{ aspectRatio: crop ? "16 / 10" : `${w} / ${h}` }}>
+    <div
+      className="relative w-full bg-surface-elevated"
+      style={{ aspectRatio: crop ? "16 / 10" : `${w} / ${h}` }}
+    >
       <Image
         src={image.src}
         alt={image.alt}
@@ -287,14 +361,25 @@ function Shot({
   );
 }
 
-function BrowserFrame({ title, children }: { title: string; children: React.ReactNode }) {
+function BrowserFrame({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="showcase-frame overflow-hidden rounded-2xl border border-border bg-surface shadow-elevated">
-      <div className="flex h-9 items-center gap-1.5 border-b border-border bg-surface-elevated px-4" aria-hidden="true">
+      <div
+        className="flex h-9 items-center gap-1.5 border-b border-border bg-surface-elevated px-4"
+        aria-hidden="true"
+      >
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
         <span className="size-2.5 rounded-full bg-foreground/15" />
-        <span className="mx-auto max-w-[60%] truncate rounded-full bg-background px-4 py-0.5 text-[0.7rem] text-muted">{title}</span>
+        <span className="mx-auto max-w-[60%] truncate rounded-full bg-background px-4 py-0.5 text-[0.7rem] text-muted">
+          {title}
+        </span>
       </div>
       {children}
     </div>
