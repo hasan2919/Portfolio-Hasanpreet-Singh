@@ -159,23 +159,18 @@ export const metadataConfig = {
 ========================================= */
 
 export const themeConfig = {
-  // Light by default; visitors can switch to dark
-  // or follow their system setting.
-  defaultTheme: "light" as ThemeMode,
+  // Dark only: the site always renders the dark theme.
+  defaultTheme: "dark" as ThemeMode,
 
-  enableSystem: true,
+  enableSystem: false,
 
-  enableThemeSwitching: true,
+  enableThemeSwitching: false,
 
   storageKey: "hs-portfolio-theme",
 
   disableTransitionOnChange: true,
 
-  supportedThemes: [
-    "light",
-    "dark",
-    "system",
-  ] as ThemeMode[],
+  supportedThemes: ["dark"] as ThemeMode[],
 };
 
 /* =========================================
@@ -237,7 +232,7 @@ export const resumeConfig = {
 ========================================= */
 
 export const featureConfig = {
-  enableThemeToggle: true,
+  enableThemeToggle: false,
 
   enableAnimations: true,
 

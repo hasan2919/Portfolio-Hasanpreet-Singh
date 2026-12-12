@@ -27,8 +27,12 @@ export function SmoothScroll() {
       "(prefers-reduced-motion: reduce)"
     );
 
+    // Lenis only smooths wheel scrolling; on touch
+    // devices it would just keep a frame loop running.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+
     const start = () => {
-      if (lenisRef.current || reducedMotion.matches) {
+      if (lenisRef.current || reducedMotion.matches || !finePointer.matches) {
         return;
       }
 

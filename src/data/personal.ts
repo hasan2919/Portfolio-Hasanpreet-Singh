@@ -23,7 +23,7 @@ export const personalInfo: PersonalInfo = {
 
   email: "hasan032919@gmail.com",
 
-  profileImage: "/images/profile/profile.jpg",
+  profileImage: "/images/profile/hasanpreet-singh.webp",
 
   resumeUrl: "/resume/resume.pdf",
 

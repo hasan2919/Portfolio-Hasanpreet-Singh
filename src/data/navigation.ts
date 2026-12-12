@@ -36,7 +36,7 @@ export const navigationConfig = {
 
   sticky: true,
 
-  showThemeToggle: true,
+  showThemeToggle: false,
 
   showResumeButton: true,
 

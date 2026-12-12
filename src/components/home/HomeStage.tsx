@@ -271,17 +271,29 @@ export function HomeStage({ masthead, footer, panel }: HomeStageProps) {
       }
     };
 
+    // Scroll work only runs while the section is on (or near)
+    // the screen; it updates once more when it comes back.
+    let onScreen = true;
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (onScreen && !frame) frame = requestAnimationFrame(update);
     };
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        schedule();
+      },
+      { rootMargin: "200px 0px" }
+    );
 
     update();
+    visibility.observe(section);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     reduceMotion.addEventListener("change", schedule);
 
     return () => {
       cancelAnimationFrame(frame);
+      visibility.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reduceMotion.removeEventListener("change", schedule);

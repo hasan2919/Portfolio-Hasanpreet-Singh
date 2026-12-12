@@ -21,6 +21,7 @@ export function PersonStructuredData() {
     jobTitle: personalInfo.title,
     description: siteConfig.description,
     url,
+    image: url ? `${url}${personalInfo.profileImage}` : undefined,
     email: `mailto:${personalInfo.email}`,
     sameAs: [githubProfile.url],
     address: {

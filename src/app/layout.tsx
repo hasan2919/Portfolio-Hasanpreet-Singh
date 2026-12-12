@@ -108,10 +108,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
-  ],
+  themeColor: "#0b1220",
+  colorScheme: "dark",
 };
 
 /* =========================================
@@ -129,7 +127,7 @@ export default function RootLayout({
     <html
       lang={metadataConfig.language}
       suppressHydrationWarning
-      className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} ${pixel.variable} ${wordmark.variable} h-full antialiased no-js`}
+      className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable} ${pixel.variable} ${wordmark.variable} dark h-full antialiased no-js`}
     >
       <head>
         {/* Runs before first paint: the page has JavaScript. */}

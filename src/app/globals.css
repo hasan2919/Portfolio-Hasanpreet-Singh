@@ -1504,6 +1504,30 @@ html.lenis {
 }
 
 /* =========================================
+   SCROLL REVEAL (components/animations/ScrollReveal.tsx)
+   A shared IntersectionObserver sets
+   data-revealed; the swing is a CSS transition
+   (opacity + transform only, compositor friendly).
+   Reduced motion: fade only. No JS: see <noscript>.
+========================================= */
+
+[data-reveal] {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+[data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    transform: perspective(1200px) translateY(44px) rotateX(14deg);
+  }
+}
+
+/* =========================================
    FADE IN (components/animations/FadeIn.tsx)
    CSS entrance, so content paints without
    waiting for JavaScript.

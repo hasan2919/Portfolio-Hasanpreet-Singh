@@ -1,8 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
-
-import { motion } from "motion/react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { animationConfig } from "@/config/site";
 
@@ -11,8 +9,15 @@ import { animationConfig } from "@/config/site";
    Reveals content once when it enters the
    viewport with a gentle 3D swing (14deg, 44px).
 
-   Reduced motion and no-JavaScript handling are
-   described in FadeIn.tsx.
+   Lightweight on purpose: one IntersectionObserver
+   is shared by every instance and the animation is
+   a CSS transition ([data-reveal] in globals.css),
+   so it runs on the compositor instead of in
+   JavaScript on every frame.
+
+   - prefers-reduced-motion: fade only, no movement.
+   - No JavaScript / print: content is always visible
+     (the [data-animate] overrides).
 ========================================= */
 
 export interface ScrollRevealProps {
@@ -25,6 +30,35 @@ export interface ScrollRevealProps {
   as?: "div" | "section" | "li" | "article";
 }
 
+let sharedObserver: IntersectionObserver | null = null;
+
+function getObserver(): IntersectionObserver {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const element = entry.target as HTMLElement;
+
+          if (entry.isIntersecting) {
+            element.dataset.revealed = "";
+
+            if (animationConfig.viewport.once) {
+              sharedObserver?.unobserve(element);
+            }
+          } else if (!animationConfig.viewport.once) {
+            delete element.dataset.revealed;
+          }
+        }
+      },
+      // Any visible part counts: content taller than the
+      // viewport must still be revealed on small screens.
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 }
+    );
+  }
+
+  return sharedObserver;
+}
+
 export function ScrollReveal({
   children,
   className,
@@ -32,41 +66,44 @@ export function ScrollReveal({
   index = 0,
   as = "div",
 }: ScrollRevealProps) {
-  if (!animationConfig.enabled) {
-    const Tag = as;
+  const ref = useRef<HTMLElement>(null);
 
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element || !animationConfig.enabled) {
+      return;
+    }
+
+    const observer = getObserver();
+    observer.observe(element);
+
+    return () => observer.unobserve(element);
+  }, []);
+
+  const Tag = as;
+
+  if (!animationConfig.enabled) {
     return <Tag className={className}>{children}</Tag>;
   }
 
-  const MotionTag = motion[as];
-
   // Cap the stagger so long lists do not feel slow.
-  const staggerDelay =
-    Math.min(index, 6) * animationConfig.staggerDelay;
+  const staggerDelay = Math.min(index, 6) * animationConfig.staggerDelay;
+  const style = {
+    "--reveal-delay": `${delay + staggerDelay}s`,
+  } as CSSProperties;
 
   return (
-    <MotionTag
+    <Tag
+      // The union of intrinsic element refs is not assignable to
+      // a single element type; every option is an HTMLElement.
+      ref={ref as React.Ref<never>}
       data-animate=""
+      data-reveal=""
       className={className}
-      // 3D entrance: content swings up from a slight
-      // backward tilt. Reduced motion keeps the fade only.
-      initial={{ opacity: 0, y: 44, rotateX: 14, transformPerspective: 1200 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 1200 }}
-      // "some" (not a fraction): content taller than the
-      // viewport could otherwise never reach the threshold
-      // and would stay hidden on small screens.
-      viewport={{
-        once: animationConfig.viewport.once,
-        amount: "some",
-        margin: "0px 0px -8% 0px",
-      }}
-      transition={{
-        duration: 0.9,
-        delay: delay + staggerDelay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      style={style}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

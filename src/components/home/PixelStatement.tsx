@@ -124,7 +124,7 @@ export function PixelStatement() {
         line.style.setProperty("--typed", String(typed));
       });
 
-      // 2. Dissolve to the light page.
+      // 2. Dissolve to the page surface.
       const dissolve = clamp01((progress - 0.5) / 0.36);
       draw(dissolve);
       pixel.style.opacity = String(1 - clamp01((dissolve - 0.35) / 0.3));
@@ -134,17 +134,29 @@ export function PixelStatement() {
       }
     };
 
+    // Scroll work only runs while the section is on (or near)
+    // the screen; it updates once more when it comes back.
+    let onScreen = true;
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (onScreen && !frame) frame = requestAnimationFrame(update);
     };
+    const visibility = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        schedule();
+      },
+      { rootMargin: "200px 0px" }
+    );
 
     update();
+    visibility.observe(section);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     reduceMotion.addEventListener("change", schedule);
 
     return () => {
       cancelAnimationFrame(frame);
+      visibility.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       reduceMotion.removeEventListener("change", schedule);
@@ -155,7 +167,7 @@ export function PixelStatement() {
     <section
       ref={sectionRef}
       aria-labelledby="approach-heading"
-      className="light-scope relative h-[300svh] static-layout:h-auto"
+      className="relative h-[300svh] static-layout:h-auto"
     >
       <h2 id="approach-heading" className="sr-only">
         Engineering approach
@@ -206,14 +218,14 @@ export function PixelStatement() {
           ))}
         </div>
 
-        {/* Pixel dissolve to the light page. */}
+        {/* Pixel dissolve to the page surface. */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[2] size-full static-layout:hidden"
         />
 
-        {/* The same statement in serif on the light page. */}
+        {/* The same statement in serif on the page surface. */}
         <div
           ref={serifRef}
           aria-hidden="true"

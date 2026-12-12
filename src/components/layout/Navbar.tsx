@@ -2,14 +2,13 @@
 
 import { useRef, useState } from "react";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FileText, Menu } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/Button";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { featureConfig } from "@/config/site";
 import {
   isNavigationActive,
   navigation,
@@ -20,7 +19,10 @@ import { useIsScrolled } from "@/hooks/useIsScrolled";
 import { cn } from "@/lib/utils";
 
 import { Logo } from "./Logo";
-import { MobileMenu } from "./MobileMenu";
+// The menu (and its animation library) is only
+// downloaded once a visitor reaches for the button.
+const loadMobileMenu = () => import("./MobileMenu").then((module) => module.MobileMenu);
+const MobileMenu = dynamic(loadMobileMenu, { ssr: false });
 
 /* =========================================
    NAVBAR
@@ -31,6 +33,14 @@ export function Navbar() {
   const isScrolled = useIsScrolled(8);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const [menuWanted, setMenuWanted] = useState(false);
+
+  const prepareMenu = () => {
+    if (!menuWanted) {
+      void loadMobileMenu();
+      setMenuWanted(true);
+    }
+  };
 
   // Close the menu on any route change, including
   // browser Back/Forward (not only on link clicks).
@@ -40,10 +50,6 @@ export function Navbar() {
     setMenuPathname(pathname);
     setIsMenuOpen(false);
   }
-
-  const showThemeToggle =
-    navigationConfig.showThemeToggle &&
-    featureConfig.enableThemeToggle;
 
   return (
     <header
@@ -105,10 +111,6 @@ export function Navbar() {
             <span className="sr-only">GitHub profile (opens in a new tab)</span>
           </a>
 
-          {showThemeToggle ? (
-            <ThemeToggle className="hidden border-foreground/10 bg-transparent shadow-none sm:inline-flex" />
-          ) : null}
-
           {navigationConfig.showResumeButton ? (
             <ButtonLink
               href={navigationConfig.resumeButton.href}
@@ -132,7 +134,13 @@ export function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() => setIsMenuOpen(true)}
+            onPointerEnter={prepareMenu}
+            onTouchStart={prepareMenu}
+            onFocus={prepareMenu}
+            onClick={() => {
+              prepareMenu();
+              setIsMenuOpen(true);
+            }}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             aria-haspopup="dialog"
@@ -144,12 +152,14 @@ export function Navbar() {
         </div>
       </nav>
 
-      <MobileMenu
-        isOpen={isMenuOpen}
-        onClose={() => setIsMenuOpen(false)}
-        returnFocusRef={menuButtonRef}
-        pathname={pathname}
-      />
+      {menuWanted ? (
+        <MobileMenu
+          isOpen={isMenuOpen}
+          onClose={() => setIsMenuOpen(false)}
+          returnFocusRef={menuButtonRef}
+          pathname={pathname}
+        />
+      ) : null}
     </header>
   );
 }

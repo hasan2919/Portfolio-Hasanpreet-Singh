@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BriefcaseBusiness, FileText, Mail, MapPin } from "lucide-react";
 
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
@@ -62,7 +63,22 @@ export default function AboutPage() {
 
           <ScrollReveal index={1}>
             <aside aria-label="Quick facts" className="surface-card sticky top-24 p-6">
-              <h2 className="text-lg">Quick facts</h2>
+              <div className="flex items-center gap-4">
+                <div className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-elevated sm:w-28">
+                  <Image
+                    src={personalInfo.profileImage}
+                    alt={`Portrait of ${personalInfo.name}`}
+                    fill
+                    sizes="112px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="text-lg font-bold leading-tight">{personalInfo.name}</p>
+                  <p className="mt-1 text-sm text-muted">{personalInfo.title}</p>
+                </div>
+              </div>
+              <h2 className="mt-6 border-t border-border pt-5 text-lg">Quick facts</h2>
               <dl className="mt-5 grid grid-cols-2 gap-4">
                 {portfolioStats.map((stat) => (
                   <div key={stat.id} className="flex flex-col-reverse rounded-xl bg-surface-elevated p-4">

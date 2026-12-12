@@ -2,16 +2,14 @@
 
 import type { ReactNode } from "react";
 
-import { MotionConfig } from "motion/react";
-
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { SmoothScroll } from "@/providers/SmoothScroll";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
 /* =========================================
    APP PROVIDERS
-   reducedMotion="user" makes every motion
-   component respect prefers-reduced-motion.
+   The motion library is configured only where it
+   is used (MotionProvider on the homepage).
 ========================================= */
 
 export function AppProviders({
@@ -21,11 +19,9 @@ export function AppProviders({
 }) {
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <SmoothScroll />
-        {children}
-        <CustomCursor />
-      </MotionConfig>
+      <SmoothScroll />
+      {children}
+      <CustomCursor />
     </ThemeProvider>
   );
 }
